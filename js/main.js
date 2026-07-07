@@ -34,35 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Contact form handling
-    const contactFormEn = document.getElementById('contact-form-en');
-    const contactFormFr = document.getElementById('contact-form-fr');
-
-    function handleFormSubmit(form, successId) {
-        if (!form) return;
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const formData = new FormData(form);
-            const name = formData.get('name');
-            const email = formData.get('email');
-            const subject = formData.get('subject');
-            const message = formData.get('message');
-
-            const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${message}`;
-            const mailtoUrl = `mailto:vasgroup1@outlook.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-
-            window.location.href = mailtoUrl;
-
-            form.classList.add('hidden');
-            const successDiv = document.getElementById(successId);
-            if (successDiv) {
-                successDiv.classList.remove('hidden');
-            }
-        });
-    }
-
-    handleFormSubmit(contactFormEn, 'form-success-en');
-    handleFormSubmit(contactFormFr, 'form-success-fr');
+    // Contact form handling is now handled by FormSubmit
 
     // Intersection Observer for fade-in animations
     const observerOptions = {
