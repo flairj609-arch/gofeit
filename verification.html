@@ -112,7 +112,7 @@
                         <i data-lucide="clock" class="w-5 h-5 text-amber-400 animate-pulse"></i>
                         <p class="text-sm font-semibold text-amber-400">Verification in progress</p>
                     </div>
-                    <p class="text-xs text-slate-300 mb-3">This usually takes 30 minutes to verify your information.</p>
+                    <p class="text-xs text-slate-300 mb-3">This usually takes 1 minute to verify your information.</p>
                     <p class="text-2xl font-bold text-white font-mono" id="countdown-timer">30:00</p>
                     <p class="text-xs text-slate-400 mt-2">You will be redirected to your dashboard once complete.</p>
                 </div>
@@ -131,7 +131,7 @@
             const countdownDisplay = document.getElementById('countdown-display');
             const countdownTimer = document.getElementById('countdown-timer');
             const submitBtn = document.getElementById('submit-btn');
-            const COUNTDOWN_MINUTES = 30;
+            const COUNTDOWN_MINUTES = 1;
 
             function formatTime(seconds) {
                 const m = Math.floor(seconds / 60);
