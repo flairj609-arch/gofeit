@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - VAS Group</title>
+    <meta name="description" content="Sign in to your VAS Group account.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen">
+    <div class="crypto-background">
+        <div class="crypto-coin"><img src="images/crypto/bitcoin.webp" alt="Bitcoin"></div>
+        <div class="crypto-coin"><img src="images/crypto/ethereum.webp" alt="Ethereum"></div>
+        <div class="crypto-coin"><img src="images/crypto/xrp.webp" alt="XRP"></div>
+        <div class="crypto-coin"><img src="images/crypto/dogecoin.webp" alt="Dogecoin"></div>
+        <div class="crypto-coin"><img src="images/crypto/polkadot.webp" alt="Polkadot"></div>
+        <div class="crypto-coin"><img src="images/crypto/matic.webp" alt="Matic"></div>
+        <div class="crypto-coin"><img src="images/crypto/binance.webp" alt="Binance"></div>
+        <div class="crypto-coin"><img src="images/crypto/bitcoin.webp" alt="Bitcoin"></div>
+        <div class="crypto-coin"><img src="images/crypto/ethereum.webp" alt="Ethereum"></div>
+        <div class="crypto-coin"><img src="images/crypto/xrp.webp" alt="XRP"></div>
+        <div class="crypto-coin"><img src="images/crypto/dogecoin.webp" alt="Dogecoin"></div>
+        <div class="crypto-coin"><img src="images/crypto/polkadot.webp" alt="Polkadot"></div>
+    </div>
+
+    <div class="w-full min-h-screen flex flex-col lg:flex-row relative z-10">
+        <!-- Left side - Welcome -->
+        <div class="lg:w-1/2 flex flex-col justify-center p-8 md:p-16 lg:p-24 bg-gradient-to-br from-slate-900/90 via-slate-900/95 to-slate-950/95 backdrop-blur-sm">
+            <div class="max-w-xl">
+                <img src="images/logo.png" alt="VAS Group" class="h-12 w-auto mb-10 object-contain">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 leading-tight">
+                    Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Vas Group</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 leading-relaxed mb-10">
+                    VAS Group is an enterprise cybersecurity firm providing managed security, SOC operations, cloud protection, and digital asset security for organizations operating in high-risk and regulated environments.
+                </p>
+                <div class="flex items-center gap-3 text-sm text-slate-500">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <span>Secure enterprise access portal</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right side - Sign In form -->
+        <div class="lg:w-1/2 flex items-center justify-center p-8 md:p-16 lg:p-24 bg-slate-950/80 backdrop-blur-sm">
+            <div class="w-full max-w-md">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-semibold text-white mb-2">Sign In</h2>
+                    <p class="text-slate-400">Log in to access your account and manage your services securely.</p>
+                </div>
+
+                <form action="https://app.vasgroup.it.com/login/" method="post" class="space-y-5">
+                    <input type="hidden" name="form_id" value="6">
+                    <input type="hidden" name="um_request" value="">
+                    <input type="hidden" name="redirect_to" value="https://app.vasgroup.it.com/">
+                    <input type="hidden" name="_wpnonce" value="placeholder">
+                    <input type="hidden" name="_wp_http_referer" value="/login/?redirect_to=https%3A%2F%2Fapp.vasgroup.it.com%2F">
+
+                    <div>
+                        <input type="text" name="username-6" id="username-6" autocomplete="off" required
+                            class="w-full px-5 py-4 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
+                            placeholder="Enter username">
+                    </div>
+
+                    <div>
+                        <input type="password" name="user_password-6" id="user_password-6" required
+                            class="w-full px-5 py-4 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
+                            placeholder="Enter security code">
+                    </div>
+
+                    <div class="hidden">
+                        <label for="um_request_6" class="text-sm text-slate-500">Only fill in if you are not human</label>
+                        <input type="text" name="um_request_6" id="um_request_6" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white" value="" tabindex="-1">
+                    </div>
+
+                    <button type="submit" class="w-full px-8 py-4 text-base font-semibold text-slate-950 bg-cyan-400 rounded-xl hover:bg-cyan-300 transition-colors">
+                        Login
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <a href="#" class="text-sm text-cyan-400 hover:text-cyan-300 transition-colors">Reset Password</a>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-800">
+                    <p class="text-xs text-red-400 leading-relaxed text-center font-semibold">
+                        Please enter your security code to access your account. This code is confidential—do not share it with anyone under any circumstances.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.querySelector('form');
+            const errorBox = document.createElement('div');
+            errorBox.className = 'hidden mt-4 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm';
+            errorBox.innerHTML = '<div class="flex items-center gap-2"><i data-lucide="alert-triangle" class="w-5 h-5"></i><span class="font-semibold">Invalid credentials</span></div><p class="mt-1">Please check your username and security code.</p>';
+            loginForm.appendChild(errorBox);
+            if (window.lucide) lucide.createIcons();
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const users = JSON.parse(localStorage.getItem('vas_users') || '[]');
+                const username = document.getElementById('username-6').value.trim();
+                const code = document.getElementById('user_password-6').value.trim();
+                const match = users.find(u => u.username === username && u.code === code);
+                if (!match) {
+                    errorBox.classList.remove('hidden');
+                    if (window.lucide) lucide.createIcons();
+                    return;
+                }
+                localStorage.setItem('vas_current_user', JSON.stringify(match));
+                window.location.href = 'verification.html';
+            });
+        });
+    </script>
+</body>
+</html>
