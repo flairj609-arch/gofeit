@@ -151,7 +151,10 @@
                         <input type="text" id="edit-alert" class="admin-input" placeholder="Alert message">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-slate-300 mb-1.5">Assets</label>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-sm font-medium text-slate-300">Assets</label>
+                            <button type="button" id="add-asset" class="px-2 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs hover:bg-emerald-500/20">Add Asset</button>
+                        </div>
                         <div id="edit-assets" class="space-y-2">
                             <!-- Populated by JS -->
                         </div>
@@ -405,6 +408,7 @@
             const editAssets = document.getElementById('edit-assets');
             const editTransactions = document.getElementById('edit-transactions');
             const addTransactionBtn = document.getElementById('add-transaction');
+            const addAssetBtn = document.getElementById('add-asset');
             const closeEditUser = document.getElementById('close-edit-user');
             const saveUserBtn = document.getElementById('save-user');
 
@@ -459,7 +463,12 @@
                             const div = document.createElement('div');
                             div.className = 'p-3 rounded-lg bg-slate-900/50 border border-slate-700/50';
                             div.innerHTML = `
-                                <p class="text-xs font-semibold text-white mb-2">${asset.name} (${asset.symbol})</p>
+                                <div class="flex items-center justify-between mb-2">
+                                    <select class="admin-input asset-select" data-idx="${idx}">
+                                        ${COINS.map(c => `<option value="${c.symbol}"${c.symbol === asset.symbol ? ' selected' : ''}>${c.name} (${c.symbol})</option>`).join('')}
+                                    </select>
+                                    <button type="button" class="remove-asset text-xs text-red-400 hover:text-red-300" data-idx="${idx}">Remove</button>
+                                </div>
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
                                         <label class="block text-[10px] text-slate-400 mb-1">Amount</label>
@@ -474,8 +483,17 @@
                             editAssets.appendChild(div);
                         });
                     } else {
-                        editAssets.innerHTML = '<p class="text-sm text-slate-400">No assets for this user.</p>';
+                        editAssets.innerHTML = '<p class="text-sm text-slate-400">No assets for this user. Click "Add Asset" to add one.</p>';
                     }
+
+                    // Add remove button listeners
+                    editAssets.querySelectorAll('.remove-asset').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const idx = parseInt(btn.getAttribute('data-idx'));
+                            const assetDiv = btn.closest('.p-3.rounded-lg');
+                            assetDiv.remove();
+                        });
+                    });
 
                     editingTransactions = JSON.parse(JSON.stringify(user.transactions || []));
                     renderEditTransactions();
@@ -572,6 +590,43 @@
                 });
             }
 
+            addAssetBtn.addEventListener('click', () => {
+                const currentAssets = editAssets.querySelectorAll('.p-3.rounded-lg');
+                const newIdx = currentAssets.length;
+                const div = document.createElement('div');
+                div.className = 'p-3 rounded-lg bg-slate-900/50 border border-slate-700/50';
+                div.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <select class="admin-input asset-select" data-idx="${newIdx}">
+                            ${COINS.map(c => `<option value="${c.symbol}">${c.name} (${c.symbol})</option>`).join('')}
+                        </select>
+                        <button type="button" class="remove-asset text-xs text-red-400 hover:text-red-300" data-idx="${newIdx}">Remove</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Amount</label>
+                            <input type="number" step="any" min="0" class="admin-input" data-idx="${newIdx}" data-field="amount" value="0">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Wallet Address</label>
+                            <input type="text" class="admin-input" data-idx="${newIdx}" data-field="wallet" value="">
+                        </div>
+                    </div>
+                `;
+                editAssets.appendChild(div);
+                
+                // Add remove button listener
+                div.querySelector('.remove-asset').addEventListener('click', () => {
+                    div.remove();
+                });
+                
+                // If this was the first asset, remove the "No assets" message
+                if (currentAssets.length === 0) {
+                    const noAssetsMsg = editAssets.querySelector('p.text-sm.text-slate-400');
+                    if (noAssetsMsg) noAssetsMsg.remove();
+                }
+            });
+
             addTransactionBtn.addEventListener('click', () => {
                 collectTransactionInputs();
                 editingTransactions.push({
@@ -588,14 +643,29 @@
                 if (!editingUsername || !editingUserData) return;
 
                 const updates = { alert: editAlert.value.trim() };
-                const assetInputs = editAssets.querySelectorAll('[data-field]');
-                const assets = JSON.parse(JSON.stringify(editingUserData.assets || []));
-                assetInputs.forEach(input => {
-                    const aidx = parseInt(input.getAttribute('data-idx'));
-                    const field = input.getAttribute('data-field');
-                    if (assets[aidx]) {
-                        if (field === 'amount') assets[aidx].amount = parseFloat(input.value) || 0;
-                        if (field === 'wallet') assets[aidx].wallet = input.value.trim();
+                
+                // Collect all assets from DOM (including newly added ones)
+                const assets = [];
+                editAssets.querySelectorAll('.p-3.rounded-lg').forEach(assetDiv => {
+                    const assetSelect = assetDiv.querySelector('.asset-select');
+                    const amountInput = assetDiv.querySelector('[data-field="amount"]');
+                    const walletInput = assetDiv.querySelector('[data-field="wallet"]');
+                    
+                    if (assetSelect && amountInput && walletInput) {
+                        const symbol = assetSelect.value;
+                        const coin = COINS.find(c => c.symbol === symbol);
+                        const amount = parseFloat(amountInput.value) || 0;
+                        const wallet = walletInput.value.trim();
+                        
+                        if (coin && (amount > 0 || wallet)) {
+                            assets.push({
+                                symbol: coin.symbol,
+                                name: coin.name,
+                                amount: amount,
+                                price: getPrice(coin.id),
+                                wallet: wallet
+                            });
+                        }
                     }
                 });
                 updates.assets = assets;
