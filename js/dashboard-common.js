@@ -28,6 +28,9 @@ export function updatePortfolioValueLabels(currency) {
     document.querySelectorAll('#portfolio-value-label').forEach(el => {
         el.textContent = `Live Portfolio Value (${currency})`;
     });
+    document.querySelectorAll('#pnl-label').forEach(el => {
+        el.textContent = `P&L Today (${currency})`;
+    });
 }
 
 function getCurrentUsername() {
