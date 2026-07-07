@@ -339,17 +339,22 @@
                 document.querySelectorAll('.coin-input').forEach(input => {
                     const idx = parseInt(input.getAttribute('data-idx'));
                     const amount = parseFloat(input.value) || 0;
-                    if (amount > 0) {
-                        const walletInput = document.querySelector(`.wallet-input[data-idx="${idx}"]`);
+                    const walletInput = document.querySelector(`.wallet-input[data-idx="${idx}"]`);
+                    const wallet = walletInput.value.trim() || '';
+                    
+                    // Save asset if amount > 0 OR wallet is provided
+                    if (amount > 0 || wallet) {
                         assets.push({
                             symbol: COINS[idx].symbol,
                             name: COINS[idx].name,
                             amount: amount,
                             price: getPrice(COINS[idx].id),
-                            wallet: walletInput.value.trim() || COINS[idx].wallet
+                            wallet: wallet
                         });
                     }
                 });
+
+                console.log('Saving assets:', assets);
 
                 const total = calculateTotal();
                 const userData = {
