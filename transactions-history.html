@@ -367,66 +367,9 @@
                                             <th class="py-3 font-medium">Status</th>
                                         </tr>
                                     </thead>
-                                    <tbody class="text-sm">
-                                        <tr class="border-b border-slate-800/30 hover:bg-slate-800/20 transition-colors">
-                                            <td class="py-4 text-slate-300">Jul 1, 2026, 12:09 AM</td>
-                                            <td class="py-4">
-                                                <div class="flex items-center gap-2">
-                                                    <div class="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center"><i data-lucide="arrow-down-left" class="w-3.5 h-3.5 text-emerald-400"></i></div>
-                                                    <span class="text-slate-300">Deposit</span>
-                                                </div>
-                                            </td>
-                                            <td class="py-4">
-                                                <div class="flex items-center gap-2">
-                                                    <img src="images/crypto/bitcoin.webp" class="w-6 h-6 rounded-full" alt="BTC">
-                                                    <div>
-                                                        <p class="text-white font-medium text-xs">BTC</p>
-                                                        <p class="text-[10px] text-slate-500">bitcoin</p>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="py-4 text-white font-medium">0.03000000 BTC</td>
-                                            <td class="py-4"><span class="badge-yellow px-2.5 py-1 rounded-full text-[10px] font-medium">Pending</span></td>
-                                        </tr>
-                                        <tr class="border-b border-slate-800/30 hover:bg-slate-800/20 transition-colors">
-                                            <td class="py-4 text-slate-300">Jul 1, 2026, 12:04 AM</td>
-                                            <td class="py-4">
-                                                <div class="flex items-center gap-2">
-                                                    <div class="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center"><i data-lucide="arrow-down-left" class="w-3.5 h-3.5 text-emerald-400"></i></div>
-                                                    <span class="text-slate-300">Deposit</span>
-                                                </div>
-                                            </td>
-                                            <td class="py-4">
-                                                <div class="flex items-center gap-2">
-                                                    <img src="images/crypto/bitcoin.webp" class="w-6 h-6 rounded-full" alt="BTC">
-                                                    <div>
-                                                        <p class="text-white font-medium text-xs">BTC</p>
-                                                        <p class="text-[10px] text-slate-500">bitcoin</p>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="py-4 text-white font-medium">0.00000001 BTC</td>
-                                            <td class="py-4"><span class="badge-yellow px-2.5 py-1 rounded-full text-[10px] font-medium">Pending</span></td>
-                                        </tr>
-                                        <tr class="hover:bg-slate-800/20 transition-colors">
-                                            <td class="py-4 text-slate-300">Jun 19, 2026, 10:03 PM</td>
-                                            <td class="py-4">
-                                                <div class="flex items-center gap-2">
-                                                    <div class="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center"><i data-lucide="arrow-down-left" class="w-3.5 h-3.5 text-emerald-400"></i></div>
-                                                    <span class="text-slate-300">Deposit</span>
-                                                </div>
-                                            </td>
-                                            <td class="py-4">
-                                                <div class="flex items-center gap-2">
-                                                    <img src="images/crypto/bitcoin.webp" class="w-6 h-6 rounded-full" alt="BTC">
-                                                    <div>
-                                                        <p class="text-white font-medium text-xs">BTC</p>
-                                                        <p class="text-[10px] text-slate-500">bitcoin</p>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="py-4 text-white font-medium">1.67000000 BTC</td>
-                                            <td class="py-4"><span class="badge-yellow px-2.5 py-1 rounded-full text-[10px] font-medium">Pending</span></td>
+                                    <tbody id="transactions-body" class="text-sm">
+                                        <tr class="border-b border-slate-800/30">
+                                            <td class="py-4 text-slate-400" colspan="5">Loading transactions...</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -440,6 +383,8 @@
 
         <script type="module">
         import { initDashboardCommon } from "./js/dashboard-common.js";
+        import { listenToUser } from "./js/firebase-users.js";
+        import { getCoinImage, getCoinBySymbol } from "./js/crypto-prices.js";
 
         const TICKER_COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -612,6 +557,61 @@
             }
 
             initDashboardCommon(convertAndDisplay, savedCurrency);
+
+            function getCurrentUsername() {
+                const raw = localStorage.getItem('vas_current_user');
+                if (!raw) return null;
+                try { return JSON.parse(raw).username; } catch { return null; }
+            }
+
+            function renderTransactions(transactions) {
+                const tbody = document.getElementById('transactions-body');
+                const countEl = document.querySelector('.card-bg p.text-xs.text-slate-400');
+                if (!tbody) return;
+                tbody.innerHTML = '';
+                if (!transactions || transactions.length === 0) {
+                    tbody.innerHTML = '<tr class="border-b border-slate-800/30"><td class="py-4 text-slate-400" colspan="5">No transactions yet.</td></tr>';
+                    if (countEl) countEl.textContent = 'Showing 0 of 0 transactions';
+                    return;
+                }
+                if (countEl) countEl.textContent = `Showing ${transactions.length} of ${transactions.length} transactions`;
+                transactions.forEach(tx => {
+                    const coin = getCoinBySymbol(tx.asset) || { id: tx.asset.toLowerCase(), symbol: tx.asset, name: tx.asset };
+                    const img = getCoinImage(coin.id) || `https://assets.coincap.io/assets/icons/${tx.asset.toLowerCase()}@2x.png`;
+                    const amount = typeof tx.amount === 'number' ? tx.amount.toFixed(8).replace(/\.?0+$/, '') : tx.amount;
+                    const row = document.createElement('tr');
+                    row.className = 'border-b border-slate-800/30 hover:bg-slate-800/20 transition-colors';
+                    row.innerHTML = `
+                        <td class="py-4 text-slate-300">${tx.date || ''}</td>
+                        <td class="py-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center"><i data-lucide="arrow-down-left" class="w-3.5 h-3.5 text-emerald-400"></i></div>
+                                <span class="text-slate-300">${tx.type || 'Deposit'}</span>
+                            </div>
+                        </td>
+                        <td class="py-4">
+                            <div class="flex items-center gap-2">
+                                <img src="${img}" class="w-6 h-6 rounded-full" alt="${tx.asset}" onerror="this.style.display='none'">
+                                <div>
+                                    <p class="text-white font-medium text-xs">${tx.asset}</p>
+                                    <p class="text-[10px] text-slate-500">${coin.name.toLowerCase()}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-4 text-white font-medium">${amount} ${tx.asset}</td>
+                        <td class="py-4"><span class="badge-yellow px-2.5 py-1 rounded-full text-[10px] font-medium">${tx.status || 'Pending'}</span></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                if (window.lucide) lucide.createIcons();
+            }
+
+            const username = getCurrentUsername();
+            if (username) {
+                listenToUser(username, (data) => {
+                    renderTransactions(data.transactions);
+                });
+            }
 
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');

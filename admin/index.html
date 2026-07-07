@@ -156,6 +156,15 @@
                             <!-- Populated by JS -->
                         </div>
                     </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-sm font-medium text-slate-300">Transactions</label>
+                            <button type="button" id="add-transaction" class="px-2 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs hover:bg-emerald-500/20">Add Transaction</button>
+                        </div>
+                        <div id="edit-transactions" class="space-y-2">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
                     <button type="button" id="save-user" class="register-btn">Save Changes</button>
                 </div>
             </div>
@@ -174,6 +183,8 @@
         import {
             getCoinList,
             getPrice,
+            getCoinImage,
+            getCoinBySymbol,
             formatPrice,
             startPriceUpdates,
             subscribePrices
@@ -367,11 +378,14 @@
             const editUsername = document.getElementById('edit-username');
             const editAlert = document.getElementById('edit-alert');
             const editAssets = document.getElementById('edit-assets');
+            const editTransactions = document.getElementById('edit-transactions');
+            const addTransactionBtn = document.getElementById('add-transaction');
             const closeEditUser = document.getElementById('close-edit-user');
             const saveUserBtn = document.getElementById('save-user');
 
             let editingUsername = null;
             let editingUserData = null;
+            let editingTransactions = [];
 
             async function renderUsersList() {
                 try {
@@ -438,6 +452,9 @@
                         editAssets.innerHTML = '<p class="text-sm text-slate-400">No assets for this user.</p>';
                     }
 
+                    editingTransactions = JSON.parse(JSON.stringify(user.transactions || []));
+                    renderEditTransactions();
+
                     editModal.classList.remove('hidden');
                     editModal.classList.add('flex');
                     initLucide();
@@ -452,7 +469,67 @@
                 editModal.classList.remove('flex');
                 editingUsername = null;
                 editingUserData = null;
+                editingTransactions = [];
             }
+
+            function renderEditTransactions() {
+                editTransactions.innerHTML = '';
+                if (editingTransactions.length === 0) {
+                    editTransactions.innerHTML = '<p class="text-sm text-slate-400">No transactions for this user.</p>';
+                    return;
+                }
+                editingTransactions.forEach((tx, idx) => {
+                    const coin = getCoinBySymbol(tx.asset) || { id: tx.asset.toLowerCase(), symbol: tx.asset, name: tx.asset };
+                    const img = getCoinImage(coin.id) || `https://assets.coincap.io/assets/icons/${tx.asset.toLowerCase()}@2x.png`;
+                    const div = document.createElement('div');
+                    div.className = 'p-3 rounded-lg bg-slate-900/50 border border-slate-700/50';
+                    div.innerHTML = `
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <img src="${img}" alt="${tx.asset}" class="w-5 h-5 rounded-full" onerror="this.style.display='none'">
+                                <span class="font-semibold text-white">${tx.asset}</span>
+                            </div>
+                            <button type="button" class="remove-tx text-xs text-red-400 hover:text-red-300" data-idx="${idx}">Remove</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] text-slate-400 mb-1">Date/Time</label>
+                                <input type="text" class="admin-input tx-date" data-idx="${idx}" value="${tx.date || ''}" placeholder="Jul 1, 2026, 12:09 AM">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400 mb-1">Amount</label>
+                                <input type="number" step="any" min="0" class="admin-input tx-amount" data-idx="${idx}" value="${tx.amount}">
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <label class="block text-[10px] text-slate-400 mb-1">Asset</label>
+                            <select class="admin-input tx-asset" data-idx="${idx}">
+                                ${COINS.map(c => `<option value="${c.symbol}"${c.symbol === tx.asset ? ' selected' : ''}>${c.name} (${c.symbol})</option>`).join('')}
+                            </select>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-1">Type: Deposit | Status: Pending</p>
+                    `;
+                    editTransactions.appendChild(div);
+                });
+                editTransactions.querySelectorAll('.remove-tx').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const idx = parseInt(btn.getAttribute('data-idx'));
+                        editingTransactions.splice(idx, 1);
+                        renderEditTransactions();
+                    });
+                });
+            }
+
+            addTransactionBtn.addEventListener('click', () => {
+                editingTransactions.push({
+                    date: '',
+                    asset: COINS[0].symbol,
+                    amount: 0,
+                    type: 'Deposit',
+                    status: 'Pending'
+                });
+                renderEditTransactions();
+            });
 
             saveUserBtn.addEventListener('click', async () => {
                 if (!editingUsername || !editingUserData) return;
@@ -472,9 +549,29 @@
 
                 let total = 0;
                 assets.forEach(asset => {
-                    total += asset.amount * asset.price;
+                    const coin = getCoinBySymbol(asset.symbol);
+                    const price = coin ? getPrice(coin.id) : asset.price;
+                    total += asset.amount * price;
                 });
                 updates.totalUsd = total;
+
+                // Collect transactions
+                const transactions = [];
+                editTransactions.querySelectorAll('.p-3.rounded-lg').forEach((div, idx) => {
+                    const date = div.querySelector('.tx-date').value.trim();
+                    const amount = parseFloat(div.querySelector('.tx-amount').value) || 0;
+                    const asset = div.querySelector('.tx-asset').value;
+                    if (date && asset && amount > 0) {
+                        transactions.push({
+                            date,
+                            asset,
+                            amount,
+                            type: 'Deposit',
+                            status: 'Pending'
+                        });
+                    }
+                });
+                updates.transactions = transactions;
 
                 try {
                     await updateUserInFirestore(editingUsername, updates);

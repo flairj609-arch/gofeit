@@ -23,6 +23,7 @@ const FALLBACK_PRICES = {
 };
 
 let livePrices = {};
+let coinImages = {};
 let listeners = [];
 let intervalId = null;
 
@@ -44,6 +45,14 @@ export function getAllPrices() {
         prices[id] = livePrices[id];
     });
     return prices;
+}
+
+export function getCoinImage(coinId) {
+    return coinImages[coinId] || '';
+}
+
+export function getCoinBySymbol(symbol) {
+    return COINS.find(c => c.symbol.toLowerCase() === symbol.toLowerCase()) || null;
 }
 
 export function formatPrice(price) {
@@ -70,6 +79,20 @@ function notifyListeners() {
     });
 }
 
+export async function fetchCoinImages() {
+    const ids = COINS.map(c => c.id).join(',');
+    try {
+        const res = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${ids}&order=market_cap_desc&per_page=250&page=1&sparkline=false`);
+        if (!res.ok) throw new Error('CoinGecko image request failed');
+        const data = await res.json();
+        data.forEach(coin => {
+            coinImages[coin.id] = coin.image || '';
+        });
+    } catch (err) {
+        console.error('Failed to fetch coin images:', err);
+    }
+}
+
 export async function fetchPrices() {
     const ids = COINS.map(c => c.id).join(',');
     try {
@@ -94,6 +117,7 @@ export async function fetchPrices() {
 export function startPriceUpdates(intervalMs = 60000) {
     if (intervalId) clearInterval(intervalId);
     fetchPrices();
+    fetchCoinImages();
     intervalId = setInterval(fetchPrices, intervalMs);
     return intervalId;
 }
