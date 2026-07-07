@@ -451,7 +451,7 @@
         <div class="w-full max-w-md rounded-2xl bg-[#0f172a] border border-slate-700 shadow-2xl p-6">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-bold text-white">Deposit</h3>
-                <button id="close-deposit" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button id="close-deposit" class="text-slate-400 hover:text-white" onclick="document.getElementById('deposit-modal').classList.add('hidden'); document.getElementById('deposit-modal').classList.remove('flex');"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <p class="text-sm text-slate-400 mb-4">Select a cryptocurrency and send funds to the wallet address shown below.</p>
             <div id="deposit-list" class="space-y-3 max-h-[60vh] overflow-y-auto">
