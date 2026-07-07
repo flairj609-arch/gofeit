@@ -199,7 +199,7 @@
             subscribePrices
         } from "../js/crypto-prices.js";
 
-        const ADMIN_EMAIL = 'admin@vas.local';
+        const ADMIN_EMAILS = ['admin@vas.local', 'frank@vas.local'];
         const COINS = getCoinList();
 
         function initLucide() {
@@ -280,15 +280,15 @@
 
                 try {
                     // Validate admin email
-                    if (adminEmail.value.trim() !== ADMIN_EMAIL) {
+                    if (!ADMIN_EMAILS.includes(adminEmail.value.trim())) {
                         throw new Error('Access denied');
                     }
 
                     const cred = await signInAdmin(adminEmail.value.trim(), adminPassword.value);
                     console.log('Signed in as:', cred.user.email, 'UID:', cred.user.uid);
                     
-                    // Double-check the authenticated user is the admin
-                    if (cred.user.email !== ADMIN_EMAIL) {
+                    // Double-check the authenticated user is an admin
+                    if (!ADMIN_EMAILS.includes(cred.user.email)) {
                         await signOutUser();
                         throw new Error('Access denied');
                     }
