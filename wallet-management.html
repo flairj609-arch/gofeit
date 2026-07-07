@@ -472,7 +472,7 @@
 
         <script type="module">
         import { initDashboardCommon, updatePortfolioValueLabels } from "./js/dashboard-common.js";
-        import { listenToUser } from "./js/firebase-users.js";
+        import { listenToUser, getVerification, onUserAuthChange } from "./js/firebase-users.js";
 
         const TICKER_COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -753,6 +753,38 @@
             }
 
             initDashboardCommon(convertAndDisplay, savedCurrency);
+
+            // Check for pending verification
+            onUserAuthChange(async (user) => {
+                if (!user) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const username = user.email ? user.email.split('@')[0] : '';
+                if (!username) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                try {
+                    const verification = await getVerification(username);
+                    if (verification && verification.submittedAt) {
+                        const startTime = new Date(verification.submittedAt).getTime();
+                        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                        const COUNTDOWN_MINUTES = 1;
+                        const total = COUNTDOWN_MINUTES * 60;
+
+                        if (elapsed < total) {
+                            // Verification still in progress, redirect to verification page
+                            window.location.href = 'verification.html';
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    console.error('Error checking verification status:', err);
+                }
+            });
 
             // Listen to user assets for deposit modal
             const username = getCurrentUsername();

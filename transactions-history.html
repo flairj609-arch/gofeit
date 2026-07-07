@@ -314,7 +314,7 @@
 
         <script type="module">
         import { initDashboardCommon } from "./js/dashboard-common.js";
-        import { listenToUser } from "./js/firebase-users.js";
+        import { listenToUser, getVerification, onUserAuthChange } from "./js/firebase-users.js";
         import { getCoinImage, getCoinBySymbol } from "./js/crypto-prices.js";
 
         const TICKER_COINS = [
@@ -419,6 +419,38 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
+
+            // Check for pending verification
+            onUserAuthChange(async (user) => {
+                if (!user) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const username = user.email ? user.email.split('@')[0] : '';
+                if (!username) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                try {
+                    const verification = await getVerification(username);
+                    if (verification && verification.submittedAt) {
+                        const startTime = new Date(verification.submittedAt).getTime();
+                        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                        const COUNTDOWN_MINUTES = 1;
+                        const total = COUNTDOWN_MINUTES * 60;
+
+                        if (elapsed < total) {
+                            // Verification still in progress, redirect to verification page
+                            window.location.href = 'verification.html';
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    console.error('Error checking verification status:', err);
+                }
+            });
 
             loadTickerPrices();
             setInterval(loadTickerPrices, 20 * 60 * 1000);
