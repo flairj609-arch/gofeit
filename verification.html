@@ -90,9 +90,16 @@
                             <option value="id-card">National ID Card</option>
                             <option value="drivers-license">Driver's License</option>
                         </select>
-                        <input type="text" id="document-number" required
-                            class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors text-sm"
-                            placeholder="Document number">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1.5">Upload document photo</label>
+                            <input type="file" id="document-photo" accept="image/*" required
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm file:mr-3 file:px-3 file:py-1 file:rounded-lg file:bg-cyan-500/10 file:border-0 file:text-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1.5">Upload selfie photo</label>
+                            <input type="file" id="selfie-photo" accept="image/*" required
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm file:mr-3 file:px-3 file:py-1 file:rounded-lg file:bg-cyan-500/10 file:border-0 file:text-cyan-400">
+                        </div>
                     </div>
 
                     <button type="submit" id="submit-btn" class="w-full px-8 py-4 text-base font-semibold text-slate-950 bg-cyan-400 rounded-xl hover:bg-cyan-300 transition-colors">
@@ -158,13 +165,17 @@
                 submitBtn.disabled = true;
 
                 try {
+                    const docPhoto = document.getElementById('document-photo').files[0];
+                    const selfiePhoto = document.getElementById('selfie-photo').files[0];
+
                     const verificationData = {
                         firstName: document.getElementById('first-name').value.trim(),
                         lastName: document.getElementById('last-name').value.trim(),
                         email: document.getElementById('email').value.trim(),
                         phone: document.getElementById('phone').value.trim(),
                         documentType: document.getElementById('document-type').value,
-                        documentNumber: document.getElementById('document-number').value.trim(),
+                        documentPhotoName: docPhoto ? docPhoto.name : '',
+                        selfiePhotoName: selfiePhoto ? selfiePhoto.name : '',
                         submittedAt: new Date().toISOString()
                     };
 
