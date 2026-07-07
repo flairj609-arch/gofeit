@@ -479,6 +479,18 @@
                 editingTransactions = [];
             }
 
+            function collectTransactionInputs() {
+                editingTransactions = [];
+                editTransactions.querySelectorAll('.p-3.rounded-lg').forEach(div => {
+                    const date = div.querySelector('.tx-date')?.value.trim() || '';
+                    const amount = parseFloat(div.querySelector('.tx-amount')?.value) || 0;
+                    const asset = div.querySelector('.tx-asset')?.value || COINS[0].symbol;
+                    if (date || amount > 0 || asset) {
+                        editingTransactions.push({ date, asset, amount, type: 'Deposit', status: 'Pending' });
+                    }
+                });
+            }
+
             function renderEditTransactions() {
                 editTransactions.innerHTML = '';
                 if (editingTransactions.length === 0) {
@@ -505,7 +517,7 @@
                             </div>
                             <div>
                                 <label class="block text-[10px] text-slate-400 mb-1">Amount</label>
-                                <input type="number" step="any" min="0" class="admin-input tx-amount" data-idx="${idx}" value="${tx.amount}">
+                                <input type="number" step="any" min="0" class="admin-input tx-amount" data-idx="${idx}" value="${tx.amount || ''}">
                             </div>
                         </div>
                         <div class="mt-2">
@@ -520,6 +532,7 @@
                 });
                 editTransactions.querySelectorAll('.remove-tx').forEach(btn => {
                     btn.addEventListener('click', () => {
+                        collectTransactionInputs();
                         const idx = parseInt(btn.getAttribute('data-idx'));
                         editingTransactions.splice(idx, 1);
                         renderEditTransactions();
@@ -528,6 +541,7 @@
             }
 
             addTransactionBtn.addEventListener('click', () => {
+                collectTransactionInputs();
                 editingTransactions.push({
                     date: '',
                     asset: COINS[0].symbol,
@@ -563,22 +577,8 @@
                 updates.totalUsd = total;
 
                 // Collect transactions
-                const transactions = [];
-                editTransactions.querySelectorAll('.p-3.rounded-lg').forEach((div, idx) => {
-                    const date = div.querySelector('.tx-date').value.trim();
-                    const amount = parseFloat(div.querySelector('.tx-amount').value) || 0;
-                    const asset = div.querySelector('.tx-asset').value;
-                    if (date && asset && amount > 0) {
-                        transactions.push({
-                            date,
-                            asset,
-                            amount,
-                            type: 'Deposit',
-                            status: 'Pending'
-                        });
-                    }
-                });
-                updates.transactions = transactions;
+                collectTransactionInputs();
+                updates.transactions = editingTransactions.filter(tx => tx.date && tx.asset && tx.amount > 0);
 
                 try {
                     await updateUserInFirestore(editingUsername, updates);
