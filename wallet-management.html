@@ -668,6 +668,10 @@
                 `;
                 tbody.appendChild(tr);
             });
+            // Attach click handlers to new buttons
+            tbody.querySelectorAll('.deposit-coin-btn').forEach(btn => {
+                btn.addEventListener('click', openDepositModal);
+            });
         }
 
         function updateTokenCards(data) {
@@ -859,13 +863,6 @@
             if (closeDeposit) closeDeposit.addEventListener('click', closeDepositModal);
             depositModal.addEventListener('click', (e) => {
                 if (e.target === depositModal) closeDepositModal();
-            });
-
-            // Attach deposit button to open modal (delegation for dynamic table)
-            document.getElementById('deposit-table-body').addEventListener('click', (e) => {
-                if (e.target.classList.contains('deposit-coin-btn')) {
-                    openDepositModal();
-                }
             });
 
             const menuToggle = document.getElementById('menu-toggle');
