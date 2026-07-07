@@ -396,7 +396,7 @@
                     <div class="card-bg rounded-2xl p-5">
                         <h2 class="text-lg font-semibold text-white mb-2">Deposit</h2>
                         <p class="text-xs text-slate-500 mb-4">Copy the wallet address below to deposit funds. Share only with trusted sources.</p>
-                        <table class="w-full text-left">
+                        <table id="deposit-table" class="w-full text-left">
                             <thead>
                                 <tr class="border-b border-slate-800/50 text-xs text-slate-500">
                                     <th class="py-2 font-medium">Coin Name</th>
@@ -425,7 +425,7 @@
                     <div class="card-bg rounded-2xl p-5">
                         <h2 class="text-lg font-semibold text-white mb-2">Withdrawal</h2>
                         <p class="text-xs text-slate-500 mb-4">Fast, safe, and reliable crypto withdrawals.</p>
-                        <table class="w-full text-left">
+                        <table id="withdrawal-table" class="w-full text-left">
                             <thead>
                                 <tr class="border-b border-slate-800/50 text-xs text-slate-500">
                                     <th class="py-2 font-medium">Coin Name</th>
@@ -579,26 +579,64 @@
         const TOKEN_COLORS = ['#f97316', '#3b82f6', '#eab308', '#a855f7', '#64748b', '#22c55e', '#ef4444', '#06b6d4', '#ec4899', '#8b5cf6'];
         let lastPriceData = null;
 
+        function getCoinLogoUrl(symbol) {
+            const coin = getCoinBySymbol(symbol);
+            return getCoinImage(coin?.id) || `https://assets.coincap.io/assets/icons/${symbol.toLowerCase()}@2x.png`;
+        }
+
         function updateTokenCardLogos() {
             document.querySelectorAll('.token-card').forEach(card => {
                 const symbol = card.getAttribute('data-symbol');
-                const coin = getCoinBySymbol(symbol);
-                if (!coin) return;
                 const img = card.querySelector('.token-logo');
                 const fallback = card.querySelector('.token-logo-fallback');
-                const url = getCoinImage(coin.id);
-                if (url && img) {
+                if (!img) return;
+                const url = getCoinLogoUrl(symbol);
+                img.src = url;
+                img.style.display = '';
+                if (fallback) fallback.style.display = 'none';
+                img.onerror = () => {
+                    img.style.display = 'none';
+                    if (fallback) fallback.style.display = '';
+                };
+            });
+        }
+
+        function updateTableLogos() {
+            document.querySelectorAll('#deposit-table tbody tr, #withdrawal-table tbody tr').forEach(row => {
+                const symbolEl = row.querySelector('td p.text-\[10px\].text-slate-500');
+                if (!symbolEl) return;
+                const symbol = symbolEl.textContent.trim();
+                const container = row.querySelector('td > div.flex.items-center.gap-2');
+                if (!container) return;
+                const img = container.querySelector('img');
+                const fallback = container.querySelector('div.w-6.h-6');
+                const url = getCoinLogoUrl(symbol);
+                if (img) {
                     img.src = url;
-                    img.style.display = '';
+                    img.alt = symbol;
+                    img.onerror = () => { img.style.display = 'none'; if (fallback) fallback.style.display = ''; };
+                } else {
+                    const newImg = document.createElement('img');
+                    newImg.src = url;
+                    newImg.alt = symbol;
+                    newImg.className = 'w-6 h-6 rounded-full';
+                    newImg.onerror = () => {
+                        newImg.style.display = 'none';
+                        if (!fallback) {
+                            const fb = document.createElement('div');
+                            fb.className = 'w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-[10px] font-bold text-white';
+                            fb.textContent = symbol[0];
+                            container.insertBefore(fb, symbolEl.parentElement.parentElement);
+                        }
+                    };
+                    container.insertBefore(newImg, fallback || symbolEl.parentElement.parentElement);
                     if (fallback) fallback.style.display = 'none';
-                } else if (fallback) {
-                    fallback.style.display = '';
-                    if (img) img.style.display = 'none';
                 }
             });
         }
 
         function updateTokenCards(data) {
+            const rate = EXCHANGE_RATES[savedCurrency] || 1;
             const cards = document.querySelectorAll('.token-card');
             const values = [];
             cards.forEach(card => {
@@ -608,8 +646,8 @@
                 const coinId = coin ? coin.id : symbol.toLowerCase();
                 const price = data[coinId]?.usd || 0;
                 const change = data[coinId]?.usd_24h_change ?? 0;
-                const value = amount * price;
-                values.push(value);
+                const value = amount * price * rate;
+                values.push(value / rate);
 
                 const valueEl = card.querySelector('.token-value');
                 const changeEl = card.querySelector('.token-change');
@@ -644,7 +682,7 @@
             }
 
             const summary = document.querySelector('.card-bg p.text-xs.text-slate-500.mb-5');
-            if (summary) summary.textContent = `8 cryptocurrencies • Total: ${formatCurrency(total, savedCurrency)} • Live prices active`;
+            if (summary) summary.textContent = `8 cryptocurrencies • Total: ${formatCurrency(total * rate, savedCurrency)} • Live prices active`;
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -721,7 +759,11 @@
             initDashboardCommon(convertAndDisplay, savedCurrency);
 
             updateTokenCardLogos();
-            subscribeImages(() => updateTokenCardLogos());
+            updateTableLogos();
+            subscribeImages(() => {
+                updateTokenCardLogos();
+                updateTableLogos();
+            });
 
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');
