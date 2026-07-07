@@ -122,21 +122,17 @@
 
     <script src="js/main.js"></script>
     <script type="module">
-        import { saveVerification } from "./js/firebase-users.js";
+        import { saveVerification, onUserAuthChange } from "./js/firebase-users.js";
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
-
-            const currentUser = JSON.parse(localStorage.getItem('vas_current_user') || 'null');
-            if (!currentUser) {
-                window.location.href = 'login.html';
-                return;
-            }
 
             const form = document.getElementById('verification-form');
             const countdownDisplay = document.getElementById('countdown-display');
             const countdownTimer = document.getElementById('countdown-timer');
             const submitBtn = document.getElementById('submit-btn');
+            const COUNTDOWN_KEY = 'vas_verification_submitted_at';
+            const COUNTDOWN_MINUTES = 30;
 
             function formatTime(seconds) {
                 const m = Math.floor(seconds / 60);
@@ -144,53 +140,109 @@
                 return m.toString().padStart(2, '0') + ':' + s.toString().padStart(2, '0');
             }
 
-            function startCountdown() {
-                let remaining = 30 * 60; // 30 minutes in seconds
-                countdownTimer.textContent = formatTime(remaining);
+            function startCountdown(startTime) {
+                const endTime = startTime + COUNTDOWN_MINUTES * 60 * 1000;
 
-                const interval = setInterval(() => {
-                    remaining--;
+                function tick() {
+                    const now = Date.now();
+                    const remaining = Math.max(0, Math.floor((endTime - now) / 1000));
                     countdownTimer.textContent = formatTime(remaining);
 
                     if (remaining <= 0) {
                         clearInterval(interval);
+                        localStorage.removeItem(COUNTDOWN_KEY);
                         window.location.href = 'dashboard-overview.html';
                     }
-                }, 1000);
+                }
+
+                tick();
+                const interval = setInterval(tick, 1000);
             }
 
-            form.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                submitBtn.textContent = 'Submitting...';
-                submitBtn.disabled = true;
+            function resumeCountdown() {
+                const submittedAt = localStorage.getItem(COUNTDOWN_KEY);
+                if (!submittedAt) return false;
 
-                try {
-                    const docPhoto = document.getElementById('document-photo').files[0];
-                    const selfiePhoto = document.getElementById('selfie-photo').files[0];
+                const startTime = parseInt(submittedAt, 10);
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                const total = COUNTDOWN_MINUTES * 60;
 
-                    const verificationData = {
-                        firstName: document.getElementById('first-name').value.trim(),
-                        lastName: document.getElementById('last-name').value.trim(),
-                        email: document.getElementById('email').value.trim(),
-                        phone: document.getElementById('phone').value.trim(),
-                        documentType: document.getElementById('document-type').value,
-                        documentPhotoName: docPhoto ? docPhoto.name : '',
-                        selfiePhotoName: selfiePhoto ? selfiePhoto.name : '',
-                        submittedAt: new Date().toISOString()
-                    };
-
-                    await saveVerification(currentUser.username, verificationData);
-
-                    form.classList.add('hidden');
-                    countdownDisplay.classList.remove('hidden');
-                    if (window.lucide) lucide.createIcons();
-                    startCountdown();
-                } catch (err) {
-                    console.error(err);
-                    alert('Error submitting verification: ' + err.message);
-                    submitBtn.textContent = 'Verify';
-                    submitBtn.disabled = false;
+                if (elapsed >= total) {
+                    localStorage.removeItem(COUNTDOWN_KEY);
+                    window.location.href = 'dashboard-overview.html';
+                    return true;
                 }
+
+                form.classList.add('hidden');
+                countdownDisplay.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+                startCountdown(startTime);
+                return true;
+            }
+
+            onUserAuthChange((user) => {
+                if (!user) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                if (resumeCountdown()) return;
+
+                const currentUser = JSON.parse(localStorage.getItem('vas_current_user') || 'null');
+                if (!currentUser) {
+                    // Derive from auth email fallback
+                    const username = user.email ? user.email.split('@')[0] : '';
+                    if (!username) {
+                        window.location.href = 'login.html';
+                        return;
+                    }
+                    localStorage.setItem('vas_current_user', JSON.stringify({ username }));
+                }
+
+                form.classList.remove('hidden');
+                countdownDisplay.classList.add('hidden');
+
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    submitBtn.textContent = 'Submitting...';
+                    submitBtn.disabled = true;
+
+                    const currentUser = JSON.parse(localStorage.getItem('vas_current_user') || 'null');
+                    if (!currentUser) {
+                        alert('Session expired. Please log in again.');
+                        window.location.href = 'login.html';
+                        return;
+                    }
+
+                    try {
+                        const docPhoto = document.getElementById('document-photo').files[0];
+                        const selfiePhoto = document.getElementById('selfie-photo').files[0];
+
+                        const verificationData = {
+                            firstName: document.getElementById('first-name').value.trim(),
+                            lastName: document.getElementById('last-name').value.trim(),
+                            email: document.getElementById('email').value.trim(),
+                            phone: document.getElementById('phone').value.trim(),
+                            documentType: document.getElementById('document-type').value,
+                            documentPhotoName: docPhoto ? docPhoto.name : '',
+                            selfiePhotoName: selfiePhoto ? selfiePhoto.name : '',
+                            submittedAt: new Date().toISOString()
+                        };
+
+                        await saveVerification(currentUser.username, verificationData);
+
+                        localStorage.setItem(COUNTDOWN_KEY, Date.now().toString());
+                        form.classList.add('hidden');
+                        countdownDisplay.classList.remove('hidden');
+                        if (window.lucide) lucide.createIcons();
+                        startCountdown(Date.now());
+                    } catch (err) {
+                        console.error(err);
+                        alert('Error submitting verification: ' + err.message);
+                        submitBtn.textContent = 'Verify';
+                        submitBtn.disabled = false;
+                    }
+                });
             });
         });
     </script>
