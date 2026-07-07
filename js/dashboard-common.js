@@ -56,6 +56,10 @@ export function initDashboardCommon(convertFn, currency, onVerificationLoaded) {
 
     if (userNameEl) userNameEl.textContent = username;
     if (profileName) profileName.textContent = username;
+    if (profileEmail) profileEmail.textContent = '';
+    document.querySelectorAll('[data-usd-value]').forEach(el => {
+        el.textContent = 'Loading...';
+    });
 
     unsubscribeUser = listenToUser(username, (data) => {
         userDataCache = data;

@@ -92,7 +92,7 @@
 
     <script src="js/main.js"></script>
     <script type="module">
-        import { signInUser, getUserFromFirestore } from "./js/firebase-users.js";
+        import { signInUser, getUserFromFirestore, getVerification } from "./js/firebase-users.js";
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
@@ -117,7 +117,13 @@
                         throw new Error('User data not found');
                     }
                     localStorage.setItem('vas_current_user', JSON.stringify(userData));
-                    window.location.href = 'verification.html';
+
+                    const verification = await getVerification(username);
+                    if (verification && verification.submittedAt) {
+                        window.location.href = 'dashboard-overview.html';
+                    } else {
+                        window.location.href = 'verification.html';
+                    }
                 } catch (err) {
                     console.error(err);
                     errorBox.classList.remove('hidden');
