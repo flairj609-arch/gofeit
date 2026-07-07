@@ -530,6 +530,20 @@
                     `;
                     editTransactions.appendChild(div);
                 });
+                editTransactions.querySelectorAll('.tx-asset').forEach(select => {
+                    select.addEventListener('change', () => {
+                        const symbol = select.value;
+                        const coin = getCoinBySymbol(symbol) || { id: symbol.toLowerCase(), symbol, name: symbol };
+                        const img = getCoinImage(coin.id) || `https://assets.coincap.io/assets/icons/${symbol.toLowerCase()}@2x.png`;
+                        const div = select.closest('.p-3.rounded-lg');
+                        if (div) {
+                            div.querySelector('img').src = img;
+                            div.querySelector('img').alt = symbol;
+                            div.querySelector('span.font-semibold').textContent = symbol;
+                        }
+                    });
+                });
+
                 editTransactions.querySelectorAll('.remove-tx').forEach(btn => {
                     btn.addEventListener('click', () => {
                         collectTransactionInputs();
