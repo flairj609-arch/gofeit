@@ -282,7 +282,8 @@
                 unlockBtn.disabled = true;
 
                 try {
-                    await signInAdmin(adminEmail.value.trim(), adminPassword.value);
+                    const cred = await signInAdmin(adminEmail.value.trim(), adminPassword.value);
+                    console.log('Signed in as:', cred.user.email, 'UID:', cred.user.uid);
                     gate.classList.add('hidden');
                     panel.classList.remove('hidden');
                     loadPrices();
