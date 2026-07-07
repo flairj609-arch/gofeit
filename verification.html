@@ -76,6 +76,25 @@
                             placeholder="Phone number">
                     </div>
 
+                    <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-700/50 space-y-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                                <i data-lucide="file-text" class="w-4 h-4 text-cyan-400"></i>
+                            </div>
+                            <h3 class="text-sm font-semibold text-white">Document Information</h3>
+                        </div>
+                        <select id="document-type" required
+                            class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
+                            <option value="" disabled selected>Select document type</option>
+                            <option value="passport">Passport</option>
+                            <option value="id-card">National ID Card</option>
+                            <option value="drivers-license">Driver's License</option>
+                        </select>
+                        <input type="text" id="document-number" required
+                            class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors text-sm"
+                            placeholder="Document number">
+                    </div>
+
                     <button type="submit" id="submit-btn" class="w-full px-8 py-4 text-base font-semibold text-slate-950 bg-cyan-400 rounded-xl hover:bg-cyan-300 transition-colors">
                         Verify
                     </button>
@@ -144,6 +163,8 @@
                         lastName: document.getElementById('last-name').value.trim(),
                         email: document.getElementById('email').value.trim(),
                         phone: document.getElementById('phone').value.trim(),
+                        documentType: document.getElementById('document-type').value,
+                        documentNumber: document.getElementById('document-number').value.trim(),
                         submittedAt: new Date().toISOString()
                     };
 
