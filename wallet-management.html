@@ -263,130 +263,15 @@
                     <div class="grid lg:grid-cols-2 gap-6">
                         <div class="flex flex-col items-center justify-center">
                             <div class="relative w-56 h-56">
-                                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                <svg id="token-distribution-chart" class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                                     <path class="text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="6" />
-                                    <path class="text-orange-500" stroke-dasharray="98, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="6" />
                                 </svg>
                                 <div class="absolute inset-0 flex items-center justify-center"></div>
                             </div>
-                            <div class="mt-4 flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>
-                                <span class="text-sm text-slate-300">Bitcoin</span>
-                            </div>
+                            <div id="token-distribution-legend" class="mt-4 flex flex-wrap items-center justify-center gap-3"></div>
                         </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-                                <div class="flex items-center justify-between mb-2">
-                                    <div class="flex items-center gap-2">
-                                        <img src="images/crypto/bitcoin.webp" class="w-6 h-6 rounded-full" alt="BTC">
-                                        <div>
-                                            <p class="text-xs font-bold text-white">BTC</p>
-                                            <p class="text-[10px] text-slate-500">(1.6900)</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs font-bold text-emerald-400">98.0%</p>
-                                </div>
-                                <p class="text-[10px] text-slate-400">Bitcoin <span class="text-emerald-400">+0.6%</span></p>
-                                <p class="text-xs font-bold text-white mt-1">$106,640</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-                                <div class="flex items-center justify-between mb-2">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center text-[10px] font-bold text-blue-400">E</div>
-                                        <div>
-                                            <p class="text-xs font-bold text-white">ETH</p>
-                                            <p class="text-[10px] text-slate-500">0.0%</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs font-bold text-slate-400">0.0%</p>
-                                </div>
-                                <p class="text-[10px] text-slate-400">Ethereum <span class="text-emerald-400">+0.3%</span></p>
-                                <p class="text-xs font-bold text-white mt-1">$1,574</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-                                <div class="flex items-center justify-between mb-2">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-6 h-6 rounded-full bg-yellow-500/20 flex items-center justify-center text-[10px] font-bold text-yellow-400">B</div>
-                                        <div>
-                                            <p class="text-xs font-bold text-white">BNB</p>
-                                            <p class="text-[10px] text-slate-500">0.0%</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs font-bold text-slate-400">0.0%</p>
-                                </div>
-                                <p class="text-[10px] text-slate-400">BNB <span class="text-red-400">-0.3%</span></p>
-                                <p class="text-xs font-bold text-white mt-1">$545</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-                                <div class="flex items-center justify-between mb-2">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-6 h-6 rounded-full bg-purple-500/20 flex items-center justify-center text-[10px] font-bold text-purple-400">S</div>
-                                        <div>
-                                            <p class="text-xs font-bold text-white">SOL</p>
-                                            <p class="text-[10px] text-slate-500">0.0%</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs font-bold text-slate-400">0.0%</p>
-                                </div>
-                                <p class="text-[10px] text-slate-400">Solana <span class="text-emerald-400">+0.3%</span></p>
-                                <p class="text-xs font-bold text-white mt-1">$74</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-                                <div class="flex items-center justify-between mb-2">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400">X</div>
-                                        <div>
-                                            <p class="text-xs font-bold text-white">XRP</p>
-                                            <p class="text-[10px] text-slate-500">0.0%</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs font-bold text-slate-400">0.0%</p>
-                                </div>
-                                <p class="text-[10px] text-slate-400">XRP <span class="text-red-400">-1.8%</span></p>
-                                <p class="text-xs font-bold text-white mt-1">$1</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-                                <div class="flex items-center justify-between mb-2">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center text-[10px] font-bold text-blue-400">U</div>
-                                        <div>
-                                            <p class="text-xs font-bold text-white">USDC</p>
-                                            <p class="text-[10px] text-slate-500">0.0%</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs font-bold text-slate-400">0.0%</p>
-                                </div>
-                                <p class="text-[10px] text-slate-400">USD Coin <span class="text-emerald-400">+0.0%</span></p>
-                                <p class="text-xs font-bold text-white mt-1">$1</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-                                <div class="flex items-center justify-between mb-2">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center text-[10px] font-bold text-emerald-400">T</div>
-                                        <div>
-                                            <p class="text-xs font-bold text-white">USDT</p>
-                                            <p class="text-[10px] text-slate-500">0.0%</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs font-bold text-slate-400">0.0%</p>
-                                </div>
-                                <p class="text-[10px] text-slate-400">Tether <span class="text-emerald-400">+0.0%</span></p>
-                                <p class="text-xs font-bold text-white mt-1">$1</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/40">
-                                <div class="flex items-center justify-between mb-2">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center text-[10px] font-bold text-blue-400">S</div>
-                                        <div>
-                                            <p class="text-xs font-bold text-white">SUI</p>
-                                            <p class="text-[10px] text-slate-500">0.0%</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs font-bold text-slate-400">0.0%</p>
-                                </div>
-                                <p class="text-[10px] text-slate-400">Sui <span class="text-red-400">-0.7%</span></p>
-                                <p class="text-xs font-bold text-white mt-1">$1</p>
-                            </div>
+                        <div id="token-distribution-grid" class="grid grid-cols-2 gap-3">
+                            <p class="text-sm text-slate-400 col-span-2">Loading token distribution...</p>
                         </div>
                     </div>
                 </div>
@@ -457,6 +342,8 @@
 
         <script type="module">
         import { initDashboardCommon, updatePortfolioValueLabels } from "./js/dashboard-common.js";
+        import { listenToUser } from "./js/firebase-users.js";
+        import { getPrice, getCoinImage, getCoinBySymbol } from "./js/crypto-prices.js";
 
         const TICKER_COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -549,6 +436,7 @@
                 if (!isNaN(usd)) el.textContent = formatCurrency(usd * rate, currency);
             });
             updatePortfolioValueLabels(currency);
+            renderTokenDistribution(currentAssets);
         }
 
         function applyLanguage(lang) {
@@ -556,6 +444,86 @@
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (t[key]) el.textContent = t[key];
+            });
+        }
+
+        function getCurrentUsername() {
+            const raw = localStorage.getItem('vas_current_user');
+            if (!raw) return null;
+            try { return JSON.parse(raw).username; } catch { return null; }
+        }
+
+        const TOKEN_COLORS = ['#f97316', '#3b82f6', '#eab308', '#a855f7', '#64748b', '#22c55e', '#ef4444', '#06b6d4', '#ec4899', '#8b5cf6'];
+        let currentAssets = [];
+
+        function renderTokenDistribution(assets) {
+            const grid = document.getElementById('token-distribution-grid');
+            const chart = document.getElementById('token-distribution-chart');
+            const legend = document.getElementById('token-distribution-legend');
+            const summary = document.querySelector('.card-bg p.text-xs.text-slate-500.mb-5');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+            legend.innerHTML = '';
+            if (chart) chart.innerHTML = '<path class="text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="6" />';
+
+            if (!assets || assets.length === 0) {
+                grid.innerHTML = '<p class="text-sm text-slate-400 col-span-2">No assets to display.</p>';
+                if (summary) summary.textContent = 'No assets';
+                return;
+            }
+
+            const liveAssets = assets.map((asset, idx) => {
+                const coin = getCoinBySymbol(asset.symbol) || { id: asset.symbol.toLowerCase(), symbol: asset.symbol, name: asset.symbol };
+                const price = coin.id ? getPrice(coin.id) : (asset.price || 0);
+                const value = (asset.amount || 0) * price;
+                return { ...asset, coin, price, value, color: TOKEN_COLORS[idx % TOKEN_COLORS.length] };
+            }).filter(a => a.value > 0).sort((a, b) => b.value - a.value);
+
+            const totalValue = liveAssets.reduce((sum, a) => sum + a.value, 0);
+            const nonZeroCount = liveAssets.length;
+            if (summary) summary.textContent = `${nonZeroCount} asset${nonZeroCount !== 1 ? 's' : ''} with balance • Total: ${formatCurrency(totalValue, savedCurrency)}`;
+
+            let cumulativeDash = 0;
+            liveAssets.forEach((asset, idx) => {
+                const pct = totalValue > 0 ? (asset.value / totalValue) * 100 : 0;
+                const dash = totalValue > 0 ? (asset.value / totalValue) * 100 : 0;
+                const img = getCoinImage(asset.coin.id) || `https://assets.coincap.io/assets/icons/${asset.symbol.toLowerCase()}@2x.png`;
+
+                const div = document.createElement('div');
+                div.className = 'p-3 rounded-xl bg-slate-800/40 border border-slate-700/40';
+                div.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <img src="${img}" class="w-6 h-6 rounded-full" alt="${asset.symbol}" onerror="this.style.display='none'">
+                            <div>
+                                <p class="text-xs font-bold text-white">${asset.symbol}</p>
+                                <p class="text-[10px] text-slate-500">(${asset.amount.toFixed(8).replace(/\.?0+$/, '')})</p>
+                            </div>
+                        </div>
+                        <p class="text-xs font-bold text-emerald-400">${pct.toFixed(1)}%</p>
+                    </div>
+                    <p class="text-[10px] text-slate-400">${asset.coin.name}</p>
+                    <p class="text-xs font-bold text-white mt-1">${formatCurrency(asset.value, savedCurrency)}</p>
+                `;
+                grid.appendChild(div);
+
+                const legendItem = document.createElement('div');
+                legendItem.className = 'flex items-center gap-2';
+                legendItem.innerHTML = `<span class="w-2.5 h-2.5 rounded-sm" style="background-color:${asset.color}"></span><span class="text-sm text-slate-300">${asset.coin.name}</span>`;
+                legend.appendChild(legendItem);
+
+                if (chart && dash > 0) {
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', 'M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831');
+                    path.setAttribute('fill', 'none');
+                    path.setAttribute('stroke', asset.color);
+                    path.setAttribute('stroke-width', '6');
+                    path.setAttribute('stroke-dasharray', `${dash}, 100`);
+                    path.setAttribute('stroke-dashoffset', `${-cumulativeDash}`);
+                    chart.appendChild(path);
+                    cumulativeDash += dash;
+                }
             });
         }
 
@@ -630,6 +598,14 @@
             }
 
             initDashboardCommon(convertAndDisplay, savedCurrency);
+
+            const username = getCurrentUsername();
+            if (username) {
+                listenToUser(username, (data) => {
+                    currentAssets = data.assets || [];
+                    renderTokenDistribution(currentAssets);
+                });
+            }
 
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');
