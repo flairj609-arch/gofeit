@@ -122,7 +122,7 @@
 
     <script src="js/main.js"></script>
     <script type="module">
-        import { saveVerification, onUserAuthChange } from "./js/firebase-users.js";
+        import { saveVerification, getVerification, onUserAuthChange } from "./js/firebase-users.js";
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
@@ -131,7 +131,6 @@
             const countdownDisplay = document.getElementById('countdown-display');
             const countdownTimer = document.getElementById('countdown-timer');
             const submitBtn = document.getElementById('submit-btn');
-            const COUNTDOWN_KEY = 'vas_verification_submitted_at';
             const COUNTDOWN_MINUTES = 30;
 
             function formatTime(seconds) {
@@ -150,7 +149,6 @@
 
                     if (remaining <= 0) {
                         clearInterval(interval);
-                        localStorage.removeItem(COUNTDOWN_KEY);
                         window.location.href = 'dashboard-overview.html';
                     }
                 }
@@ -159,39 +157,45 @@
                 const interval = setInterval(tick, 1000);
             }
 
-            function resumeCountdown() {
-                const submittedAt = localStorage.getItem(COUNTDOWN_KEY);
-                if (!submittedAt) return false;
+            async function resumeCountdown(username) {
+                try {
+                    const verification = await getVerification(username);
+                    if (!verification || !verification.submittedAt) return false;
 
-                const startTime = parseInt(submittedAt, 10);
-                const elapsed = Math.floor((Date.now() - startTime) / 1000);
-                const total = COUNTDOWN_MINUTES * 60;
+                    const startTime = new Date(verification.submittedAt).getTime();
+                    if (isNaN(startTime)) return false;
 
-                if (elapsed >= total) {
-                    localStorage.removeItem(COUNTDOWN_KEY);
-                    window.location.href = 'dashboard-overview.html';
+                    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                    const total = COUNTDOWN_MINUTES * 60;
+
+                    if (elapsed >= total) {
+                        window.location.href = 'dashboard-overview.html';
+                        return true;
+                    }
+
+                    form.classList.add('hidden');
+                    countdownDisplay.classList.remove('hidden');
+                    if (window.lucide) lucide.createIcons();
+                    startCountdown(startTime);
                     return true;
+                } catch (err) {
+                    console.error(err);
+                    return false;
                 }
-
-                form.classList.add('hidden');
-                countdownDisplay.classList.remove('hidden');
-                if (window.lucide) lucide.createIcons();
-                startCountdown(startTime);
-                return true;
             }
 
-            onUserAuthChange((user) => {
+            onUserAuthChange(async (user) => {
                 if (!user) {
                     window.location.href = 'login.html';
                     return;
                 }
 
-                if (resumeCountdown()) return;
+                const username = user.email ? user.email.split('@')[0] : '';
+
+                if (username && await resumeCountdown(username)) return;
 
                 const currentUser = JSON.parse(localStorage.getItem('vas_current_user') || 'null');
                 if (!currentUser) {
-                    // Derive from auth email fallback
-                    const username = user.email ? user.email.split('@')[0] : '';
                     if (!username) {
                         window.location.href = 'login.html';
                         return;
@@ -231,7 +235,6 @@
 
                         await saveVerification(currentUser.username, verificationData);
 
-                        localStorage.setItem(COUNTDOWN_KEY, Date.now().toString());
                         form.classList.add('hidden');
                         countdownDisplay.classList.remove('hidden');
                         if (window.lucide) lucide.createIcons();
