@@ -118,7 +118,6 @@
                 <p class="text-sm text-emerald-400 font-medium mb-2">Registration successful. User saved.</p>
                 <div class="text-sm text-slate-300 space-y-1">
                     <p>Username: <span id="saved-username" class="text-white font-semibold"></span></p>
-                    <p>Security Code: <span id="saved-code" class="text-white font-semibold"></span></p>
                 </div>
             </div>
         </div>
@@ -268,7 +267,6 @@
             const registerForm = document.getElementById('register-form');
             const credentialsDisplay = document.getElementById('credentials-display');
             const savedUsername = document.getElementById('saved-username');
-            const savedCode = document.getElementById('saved-code');
             const toggleCode = document.getElementById('toggle-code');
             const regCode = document.getElementById('reg-code');
 
@@ -329,7 +327,6 @@
                 const total = calculateTotal();
                 const userData = {
                     username,
-                    code,
                     alert: alertMsg,
                     assets,
                     totalUsd: total,
@@ -351,7 +348,6 @@
 
                     credentialsDisplay.classList.remove('hidden');
                     savedUsername.textContent = username;
-                    savedCode.textContent = code;
                     registerForm.reset();
                     renderTable();
                     renderUsersList();
