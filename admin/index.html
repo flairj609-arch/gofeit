@@ -303,8 +303,12 @@
                 const code = document.getElementById('reg-code').value.trim();
                 const alertMsg = document.getElementById('reg-alert').value.trim();
 
-                if (username.length < 3 || code.length < 3) {
-                    alert('Username and security code must be at least 3 characters.');
+                if (username.length < 3) {
+                    alert('Username must be at least 3 characters.');
+                    return;
+                }
+                if (code.length < 6) {
+                    alert('Security code must be at least 6 characters.');
                     return;
                 }
 
@@ -336,7 +340,15 @@
                 try {
                     await createFirebaseAuthUser(username, code);
                 } catch (err) {
-                    if (err.code !== 'auth/email-already-in-use') {
+                    if (err.code === 'auth/email-already-in-use') {
+                        // User exists, continue to update Firestore data
+                    } else if (err.code === 'auth/weak-password') {
+                        alert('Security code is too weak. Use at least 6 characters.');
+                        return;
+                    } else if (err.code === 'auth/invalid-email') {
+                        alert('Invalid username. Use only letters, numbers, and no spaces.');
+                        return;
+                    } else {
                         console.error(err);
                         alert('Error creating auth user: ' + err.message);
                         return;
