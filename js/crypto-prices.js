@@ -25,6 +25,7 @@ const FALLBACK_PRICES = {
 let livePrices = {};
 let coinImages = {};
 let listeners = [];
+let imageListeners = [];
 let intervalId = null;
 
 export function getCoinList() {
@@ -49,6 +50,23 @@ export function getAllPrices() {
 
 export function getCoinImage(coinId) {
     return coinImages[coinId] || '';
+}
+
+export function subscribeImages(callback) {
+    imageListeners.push(callback);
+    if (Object.keys(coinImages).length > 0) {
+        callback({ ...coinImages });
+    }
+    return () => {
+        imageListeners = imageListeners.filter(fn => fn !== callback);
+    };
+}
+
+function notifyImageListeners() {
+    const images = { ...coinImages };
+    imageListeners.forEach(fn => {
+        try { fn(images); } catch (err) { console.error(err); }
+    });
 }
 
 export function getCoinBySymbol(symbol) {
@@ -88,6 +106,7 @@ export async function fetchCoinImages() {
         data.forEach(coin => {
             coinImages[coin.id] = coin.image || '';
         });
+        notifyImageListeners();
     } catch (err) {
         console.error('Failed to fetch coin images:', err);
     }

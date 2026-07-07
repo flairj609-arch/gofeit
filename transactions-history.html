@@ -261,82 +261,12 @@
                                 <i data-lucide="filter" class="w-4 h-4 text-slate-400"></i>
                                 <h2 class="text-sm font-semibold text-white">Filter by Coin</h2>
                             </div>
-                            <div class="space-y-2">
-                                <button class="filter-active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors">
+                            <div id="coin-filters" class="space-y-2">
+                                <button class="filter-btn filter-active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors" data-coin="all">
                                     <div class="w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i></div>
                                     <div class="text-left">
                                         <p class="text-white font-medium text-xs">All Coins</p>
                                         <p class="text-[10px] text-slate-500">Show all transactions</p>
-                                    </div>
-                                </button>
-                                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/50 transition-colors text-sm">
-                                    <img src="images/crypto/bitcoin.webp" class="w-7 h-7 rounded-full" alt="BTC">
-                                    <div class="text-left">
-                                        <p class="text-white font-medium text-xs">BTC</p>
-                                        <p class="text-[10px] text-slate-500">Bitcoin</p>
-                                    </div>
-                                </button>
-                                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/50 transition-colors text-sm">
-                                    <div class="w-7 h-7 rounded-full bg-blue-500/20 flex items-center justify-center text-[10px] font-bold text-blue-400">E</div>
-                                    <div class="text-left">
-                                        <p class="text-white font-medium text-xs">ETH</p>
-                                        <p class="text-[10px] text-slate-500">Ethereum</p>
-                                    </div>
-                                </button>
-                                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/50 transition-colors text-sm">
-                                    <img src="images/crypto/xrp.webp" class="w-7 h-7 rounded-full" alt="XRP">
-                                    <div class="text-left">
-                                        <p class="text-white font-medium text-xs">XRP</p>
-                                        <p class="text-[10px] text-slate-500">XRP</p>
-                                    </div>
-                                </button>
-                                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/50 transition-colors text-sm">
-                                    <div class="w-7 h-7 rounded-full bg-purple-500/20 flex items-center justify-center text-[10px] font-bold text-purple-400">S</div>
-                                    <div class="text-left">
-                                        <p class="text-white font-medium text-xs">SOL</p>
-                                        <p class="text-[10px] text-slate-500">Solana</p>
-                                    </div>
-                                </button>
-                                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/50 transition-colors text-sm">
-                                    <div class="w-7 h-7 rounded-full bg-red-500/20 flex items-center justify-center text-[10px] font-bold text-red-400">T</div>
-                                    <div class="text-left">
-                                        <p class="text-white font-medium text-xs">TRX</p>
-                                        <p class="text-[10px] text-slate-500">Tron</p>
-                                    </div>
-                                </button>
-                                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/50 transition-colors text-sm">
-                                    <div class="w-7 h-7 rounded-full bg-blue-500/20 flex items-center justify-center text-[10px] font-bold text-blue-400">S</div>
-                                    <div class="text-left">
-                                        <p class="text-white font-medium text-xs">SUI</p>
-                                        <p class="text-[10px] text-slate-500">Sui</p>
-                                    </div>
-                                </button>
-                                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/50 transition-colors text-sm">
-                                    <div class="w-7 h-7 rounded-full bg-yellow-500/20 flex items-center justify-center text-[10px] font-bold text-yellow-400">B</div>
-                                    <div class="text-left">
-                                        <p class="text-white font-medium text-xs">BNB</p>
-                                        <p class="text-[10px] text-slate-500">BNB</p>
-                                    </div>
-                                </button>
-                                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/50 transition-colors text-sm">
-                                    <div class="w-7 h-7 rounded-full bg-emerald-500/20 flex items-center justify-center text-[10px] font-bold text-emerald-400">T</div>
-                                    <div class="text-left">
-                                        <p class="text-white font-medium text-xs">USDT</p>
-                                        <p class="text-[10px] text-slate-500">Tether</p>
-                                    </div>
-                                </button>
-                                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/50 transition-colors text-sm">
-                                    <div class="w-7 h-7 rounded-full bg-blue-500/20 flex items-center justify-center text-[10px] font-bold text-blue-400">U</div>
-                                    <div class="text-left">
-                                        <p class="text-white font-medium text-xs">USDC</p>
-                                        <p class="text-[10px] text-slate-500">USD Coin</p>
-                                    </div>
-                                </button>
-                                <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800/50 transition-colors text-sm">
-                                    <div class="w-7 h-7 rounded-full bg-blue-500/20 flex items-center justify-center text-[10px] font-bold text-blue-400">C</div>
-                                    <div class="text-left">
-                                        <p class="text-white font-medium text-xs">ADA</p>
-                                        <p class="text-[10px] text-slate-500">Cardano</p>
                                     </div>
                                 </button>
                             </div>
@@ -558,24 +488,69 @@
 
             initDashboardCommon(convertAndDisplay, savedCurrency);
 
+            let currentFilter = 'all';
+            let allTransactions = [];
+
             function getCurrentUsername() {
                 const raw = localStorage.getItem('vas_current_user');
                 if (!raw) return null;
                 try { return JSON.parse(raw).username; } catch { return null; }
             }
 
+            function renderCoinFilters(transactions) {
+                const container = document.getElementById('coin-filters');
+                if (!container) return;
+                // Keep the All Coins button
+                container.innerHTML = `
+                    <button class="filter-btn ${currentFilter === 'all' ? 'filter-active' : 'text-slate-400 hover:bg-slate-800/50'} w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors" data-coin="all">
+                        <div class="w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i></div>
+                        <div class="text-left">
+                            <p class="text-white font-medium text-xs">All Coins</p>
+                            <p class="text-[10px] text-slate-500">Show all transactions</p>
+                        </div>
+                    </button>
+                `;
+                const coins = [...new Set((transactions || []).map(tx => tx.asset))].sort();
+                coins.forEach(symbol => {
+                    const coin = getCoinBySymbol(symbol) || { id: symbol.toLowerCase(), symbol, name: symbol };
+                    const img = getCoinImage(coin.id) || `https://assets.coincap.io/assets/icons/${symbol.toLowerCase()}@2x.png`;
+                    const isActive = currentFilter === symbol;
+                    const btn = document.createElement('button');
+                    btn.className = `filter-btn ${isActive ? 'filter-active' : 'text-slate-400 hover:bg-slate-800/50'} w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors`;
+                    btn.setAttribute('data-coin', symbol);
+                    btn.innerHTML = `
+                        <img src="${img}" class="w-7 h-7 rounded-full" alt="${symbol}" onerror="this.style.display='none'; this.parentElement.innerHTML = '<div class=\\'w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center text-[10px] font-bold text-white\\'>${symbol[0]}</div>';">
+                        <div class="text-left">
+                            <p class="text-white font-medium text-xs">${symbol}</p>
+                            <p class="text-[10px] text-slate-500">${coin.name}</p>
+                        </div>
+                    `;
+                    container.appendChild(btn);
+                });
+                container.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentFilter = btn.getAttribute('data-coin');
+                        renderCoinFilters(allTransactions);
+                        renderTransactions(allTransactions);
+                    });
+                });
+                if (window.lucide) lucide.createIcons();
+            }
+
             function renderTransactions(transactions) {
+                allTransactions = transactions || [];
                 const tbody = document.getElementById('transactions-body');
                 const countEl = document.querySelector('.card-bg p.text-xs.text-slate-400');
                 if (!tbody) return;
                 tbody.innerHTML = '';
-                if (!transactions || transactions.length === 0) {
+                const filtered = currentFilter === 'all' ? allTransactions : allTransactions.filter(tx => tx.asset === currentFilter);
+                if (!filtered || filtered.length === 0) {
                     tbody.innerHTML = '<tr class="border-b border-slate-800/30"><td class="py-4 text-slate-400" colspan="5">No transactions yet.</td></tr>';
-                    if (countEl) countEl.textContent = 'Showing 0 of 0 transactions';
+                    if (countEl) countEl.textContent = `Showing 0 of ${allTransactions.length} transactions`;
                     return;
                 }
-                if (countEl) countEl.textContent = `Showing ${transactions.length} of ${transactions.length} transactions`;
-                transactions.forEach(tx => {
+                if (countEl) countEl.textContent = `Showing ${filtered.length} of ${allTransactions.length} transactions`;
+                filtered.forEach(tx => {
                     const coin = getCoinBySymbol(tx.asset) || { id: tx.asset.toLowerCase(), symbol: tx.asset, name: tx.asset };
                     const img = getCoinImage(coin.id) || `https://assets.coincap.io/assets/icons/${tx.asset.toLowerCase()}@2x.png`;
                     const amount = typeof tx.amount === 'number' ? tx.amount.toFixed(8).replace(/\.?0+$/, '') : tx.amount;
@@ -609,6 +584,7 @@
             const username = getCurrentUsername();
             if (username) {
                 listenToUser(username, (data) => {
+                    renderCoinFilters(data.transactions);
                     renderTransactions(data.transactions);
                 });
             }

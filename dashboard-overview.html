@@ -555,7 +555,7 @@
         <script type="module">
         import { initDashboardCommon, getCurrentUserData } from "./js/dashboard-common.js";
         import { listenToUser } from "./js/firebase-users.js";
-        import { getCoinImage, getCoinBySymbol } from "./js/crypto-prices.js";
+        import { getCoinImage, getCoinBySymbol, subscribeImages } from "./js/crypto-prices.js";
 
         const TICKER_COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -774,6 +774,19 @@
                     renderRecentTransactions(data.transactions);
                 });
             }
+
+            function updateMarketImages() {
+                document.querySelectorAll('.card-bg img[alt]').forEach(img => {
+                    const symbol = img.getAttribute('alt');
+                    const coin = getCoinBySymbol(symbol);
+                    if (coin) {
+                        const url = getCoinImage(coin.id);
+                        if (url) img.src = url;
+                    }
+                });
+            }
+            updateMarketImages();
+            subscribeImages(() => updateMarketImages());
 
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');
