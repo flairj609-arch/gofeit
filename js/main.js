@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const message = formData.get('message');
 
             const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${message}`;
-            const mailtoUrl = `mailto:contact@vasgroup.it.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+            const mailtoUrl = `mailto:vasgroup1@outlook.com?subject=${encodeURIComponent(subject)}&body=${body}`;
 
             window.location.href = mailtoUrl;
 
