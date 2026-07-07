@@ -14,8 +14,7 @@ import {
     deleteDoc,
     onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-import { auth, db, storage } from "./firebase-app.js";
+import { auth, db } from "./firebase-app.js";
 
 export function userEmail(username) {
     return username.toLowerCase().trim() + "@vas.local";
@@ -76,12 +75,6 @@ export function listenToUser(username, callback) {
     return onSnapshot(ref, (snap) => {
         if (snap.exists()) callback(snap.data());
     });
-}
-
-export async function uploadFile(file, path) {
-    const fileRef = ref(storage, path);
-    await uploadBytes(fileRef, file);
-    return await getDownloadURL(fileRef);
 }
 
 export async function saveVerification(username, verificationData) {
