@@ -457,7 +457,6 @@
 
         <script type="module">
         import { initDashboardCommon, updatePortfolioValueLabels } from "./js/dashboard-common.js";
-        import { getCoinImage, getCoinBySymbol, subscribeImages } from "./js/crypto-prices.js";
 
         const TICKER_COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -580,8 +579,7 @@
         let lastPriceData = null;
 
         function getCoinLogoUrl(symbol) {
-            const coin = getCoinBySymbol(symbol);
-            return getCoinImage(coin?.id) || `https://assets.coincap.io/assets/icons/${symbol.toLowerCase()}@2x.png`;
+            return `https://assets.coincap.io/assets/icons/${symbol.toLowerCase()}@2x.png`;
         }
 
         function updateTokenCardLogos() {
@@ -760,10 +758,6 @@
 
             updateTokenCardLogos();
             updateTableLogos();
-            subscribeImages(() => {
-                updateTokenCardLogos();
-                updateTableLogos();
-            });
 
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');
