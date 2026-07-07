@@ -13,6 +13,10 @@ function calculateLiveTotal(assets) {
         return 0;
     }
     console.log('calculateLiveTotal: Processing assets', assets);
+    if (assets.length === 0) {
+        console.log('calculateLiveTotal: No assets found, returning 0');
+        return 0;
+    }
     return assets.reduce((total, asset) => {
         const symbolMap = { BTC: 'bitcoin', SOL: 'solana', USDT: 'tether', USDC: 'usd-coin', XRP: 'ripple', ADA: 'cardano', BNB: 'binancecoin', SUI: 'sui', ETH: 'ethereum' };
         const coinId = symbolMap[asset.symbol] || asset.symbol?.toLowerCase();
