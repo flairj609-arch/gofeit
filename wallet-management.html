@@ -455,8 +455,34 @@
         </div>
     </div>
 
+    <!-- Deposit Modal -->
+    <div id="deposit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-2xl bg-[#0f172a] border border-slate-700 shadow-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-white">Deposit <span id="deposit-coin-name"></span></h3>
+                <button id="close-deposit" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-sm text-slate-400 mb-4">Send funds to the wallet address below. Share only with trusted sources.</p>
+            <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                <div class="flex items-center gap-2 mb-2">
+                    <img id="deposit-coin-logo" class="w-6 h-6 rounded-full" alt="">
+                    <p id="deposit-coin-symbol" class="text-sm font-medium text-white"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" readonly value="" class="flex-1 bg-slate-900/80 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-300 truncate" id="wallet-address">
+                    <button id="copy-wallet" class="px-3 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs hover:bg-cyan-500/20">Copy</button>
+                </div>
+            </div>
+            <div class="mt-4 p-3 rounded-lg bg-slate-800/40 border border-slate-700/40 text-xs text-slate-500 leading-relaxed">
+                <p class="mb-1"><span class="text-white font-medium">Security Note:</span> Copy the address carefully and share it only with trusted sources. Avoid sharing publicly.</p>
+                <p><span class="text-white font-medium">Network Warning:</span> Always select the correct blockchain network when depositing. Sending assets to the wrong network may result in permanent loss.</p>
+            </div>
+        </div>
+    </div>
+
         <script type="module">
         import { initDashboardCommon, updatePortfolioValueLabels } from "./js/dashboard-common.js";
+        import { listenToUser } from "./js/firebase-users.js";
 
         const TICKER_COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -574,6 +600,8 @@
             if (!raw) return null;
             try { return JSON.parse(raw).username; } catch { return null; }
         }
+
+        let userAssets = [];
 
         const TOKEN_COLORS = ['#f97316', '#3b82f6', '#eab308', '#a855f7', '#64748b', '#22c55e', '#ef4444', '#06b6d4', '#ec4899', '#8b5cf6'];
         let lastPriceData = null;
@@ -756,8 +784,68 @@
 
             initDashboardCommon(convertAndDisplay, savedCurrency);
 
+            // Listen to user assets for deposit modal
+            const username = getCurrentUsername();
+            if (username) {
+                listenToUser(username, (data) => {
+                    userAssets = data.assets || [];
+                });
+            }
+
             updateTokenCardLogos();
             updateTableLogos();
+
+            // Deposit modal
+            const depositModal = document.getElementById('deposit-modal');
+            const closeDeposit = document.getElementById('close-deposit');
+            const copyWallet = document.getElementById('copy-wallet');
+            const walletAddressInput = document.getElementById('wallet-address');
+
+            function openDepositModal(symbol) {
+                const asset = userAssets.find(a => a.symbol === symbol);
+                if (!asset || !asset.wallet) {
+                    alert('No wallet address configured for this cryptocurrency. Please contact support.');
+                    return;
+                }
+                document.getElementById('deposit-coin-name').textContent = asset.name || symbol;
+                document.getElementById('deposit-coin-symbol').textContent = symbol;
+                document.getElementById('deposit-coin-logo').src = getCoinLogoUrl(symbol);
+                walletAddressInput.value = asset.wallet;
+                depositModal.classList.remove('hidden');
+                depositModal.classList.add('flex');
+                if (window.lucide) lucide.createIcons();
+            }
+
+            function closeDepositModal() {
+                depositModal.classList.add('hidden');
+                depositModal.classList.remove('flex');
+            }
+
+            if (closeDeposit) closeDeposit.addEventListener('click', closeDepositModal);
+            depositModal.addEventListener('click', (e) => {
+                if (e.target === depositModal) closeDepositModal();
+            });
+
+            if (copyWallet) {
+                copyWallet.addEventListener('click', () => {
+                    walletAddressInput.select();
+                    navigator.clipboard.writeText(walletAddressInput.value).then(() => {
+                        copyWallet.textContent = 'Copied!';
+                        setTimeout(() => copyWallet.textContent = 'Copy', 2000);
+                    });
+                });
+            }
+
+            // Attach deposit button handlers
+            document.querySelectorAll('#deposit-table tbody tr').forEach(row => {
+                const symbolEl = row.querySelector('td p.text-\\[10px\\].text-slate-500');
+                if (!symbolEl) return;
+                const symbol = symbolEl.textContent.trim();
+                const btn = row.querySelector('button');
+                if (btn) {
+                    btn.addEventListener('click', () => openDepositModal(symbol));
+                }
+            });
 
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');
