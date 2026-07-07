@@ -17,24 +17,13 @@ import {
 import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 import { auth, db, storage } from "./firebase-app.js";
 
-const API_KEY = "AIzaSyDrdV2crrpkzUswVFSSCRHAbygpTIhf-pk";
-
 export function userEmail(username) {
     return username.toLowerCase().trim() + "@vas.local";
 }
 
 export async function createFirebaseAuthUser(username, password) {
     const email = userEmail(username);
-    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${API_KEY}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, returnSecureToken: false })
-    });
-    const data = await res.json();
-    if (!res.ok) {
-        throw new Error(data.error?.message || "Failed to create auth user");
-    }
-    return data;
+    return await createUserWithEmailAndPassword(auth, email, password);
 }
 
 export async function saveUserToFirestore(username, userData) {
