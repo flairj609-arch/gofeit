@@ -186,7 +186,8 @@
             updateUserInFirestore,
             getUserFromFirestore,
             listUsersFromFirestore,
-            signInAdmin
+            signInAdmin,
+            signOutUser
         } from "../js/firebase-users.js";
         import {
             getCoinList,
@@ -278,15 +279,27 @@
                 unlockBtn.disabled = true;
 
                 try {
+                    // Validate admin email
+                    if (adminEmail.value.trim() !== ADMIN_EMAIL) {
+                        throw new Error('Unauthorized: Only admin@vas.local can access this panel');
+                    }
+
                     const cred = await signInAdmin(adminEmail.value.trim(), adminPassword.value);
                     console.log('Signed in as:', cred.user.email, 'UID:', cred.user.uid);
+                    
+                    // Double-check the authenticated user is the admin
+                    if (cred.user.email !== ADMIN_EMAIL) {
+                        await signOutUser();
+                        throw new Error('Unauthorized: Invalid admin account');
+                    }
+                    
                     gate.classList.add('hidden');
                     panel.classList.remove('hidden');
                     loadPrices();
                     renderUsersList();
                 } catch (err) {
                     console.error(err);
-                    gateError.textContent = 'Invalid admin credentials: ' + err.message;
+                    gateError.textContent = 'Access denied: ' + err.message;
                     gateError.classList.remove('hidden');
                     unlockBtn.textContent = 'Sign In';
                     unlockBtn.disabled = false;
