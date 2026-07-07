@@ -596,7 +596,9 @@
         </div>
     </div>
 
-        <script>
+        <script type="module">
+        import { initDashboardCommon, getCurrentUserData } from "./js/dashboard-common.js";
+
         const TICKER_COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
             { id: 'ethereum', symbol: 'ETH', name: 'Ethereum' },
@@ -767,44 +769,7 @@
                 currentLangBtn.innerHTML = '<span>' + savedLang + '</span><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>';
             }
 
-            const currentUser = JSON.parse(localStorage.getItem('vas_current_user') || 'null');
-            const userNameEl = document.getElementById('user-name');
-            if (currentUser && userNameEl) {
-                userNameEl.textContent = currentUser.username;
-            }
-
-            // Apply admin settings to dashboard
-            const securityNotice = document.getElementById('security-notice-text');
-            const headerBalance = document.getElementById('header-balance');
-            const portfolioBalance = document.getElementById('portfolio-balance');
-            if (currentUser) {
-                const users = JSON.parse(localStorage.getItem('vas_users') || '[]');
-                const account = users.find(u => u.username === currentUser.username);
-                if (account) {
-                    if (account.alert && securityNotice) {
-                        securityNotice.textContent = account.alert;
-                    }
-                    if (account.totalUsd) {
-                        if (headerBalance) headerBalance.setAttribute('data-usd-value', account.totalUsd);
-                        if (portfolioBalance) portfolioBalance.setAttribute('data-usd-value', account.totalUsd);
-                        convertAndDisplay(savedCurrency);
-                    }
-                }
-
-                // Update header profile dropdown from user data
-                const verification = JSON.parse(localStorage.getItem('vas_verification_' + currentUser.username) || 'null');
-                const profileName = document.getElementById('profile-name');
-                const profileEmail = document.getElementById('profile-email');
-                const profileBalance = document.getElementById('profile-balance');
-                if (profileName) profileName.textContent = currentUser.username;
-                if (profileEmail && verification && verification.email) profileEmail.textContent = verification.email;
-                if (profileBalance && account && account.totalUsd) {
-                    profileBalance.setAttribute('data-usd-value', account.totalUsd);
-                }
-                if (account && account.totalUsd) {
-                    convertAndDisplay(savedCurrency);
-                }
-            }
+            initDashboardCommon(convertAndDisplay, savedCurrency);
 
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');
@@ -826,13 +791,11 @@
 
             function openDepositModal() {
                 depositList.innerHTML = '';
-                const user = JSON.parse(localStorage.getItem('vas_current_user') || 'null');
-                if (!user) {
+                const account = getCurrentUserData();
+                if (!account) {
                     depositList.innerHTML = '<p class="text-sm text-slate-400">No registered user found. Please register a client in the admin portal first.</p>';
                 } else {
-                    const users = JSON.parse(localStorage.getItem('vas_users') || '[]');
-                    const account = users.find(u => u.username === user.username);
-                    const assets = (account && account.assets) || [];
+                    const assets = account.assets || [];
                     if (assets.length === 0) {
                         depositList.innerHTML = '<p class="text-sm text-slate-400">No wallet addresses configured for this user.</p>';
                     } else {

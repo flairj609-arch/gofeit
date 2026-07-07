@@ -159,7 +159,15 @@
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import {
+            createFirebaseAuthUser,
+            saveUserToFirestore,
+            updateUserInFirestore,
+            getUserFromFirestore,
+            listUsersFromFirestore
+        } from "../js/firebase-users.js";
+
         const ADMIN_PASSWORD = 'united1234';
         const COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', wallet: 'BTC wallet' },
@@ -291,7 +299,7 @@
                 initLucide();
             });
 
-            registerForm.addEventListener('submit', (e) => {
+            registerForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const username = document.getElementById('reg-username').value.trim();
                 const code = document.getElementById('reg-code').value.trim();
@@ -319,25 +327,29 @@
                 });
 
                 const total = calculateTotal();
-
-                const users = JSON.parse(localStorage.getItem('vas_users') || '[]');
-                users.push({
+                const userData = {
                     username,
                     code,
                     alert: alertMsg,
                     assets,
                     totalUsd: total,
                     createdAt: new Date().toISOString()
-                });
-                localStorage.setItem('vas_users', JSON.stringify(users));
-                localStorage.setItem('vas_current_user', JSON.stringify({ username, totalUsd: total }));
+                };
 
-                credentialsDisplay.classList.remove('hidden');
-                savedUsername.textContent = username;
-                savedCode.textContent = code;
-                registerForm.reset();
-                renderTable();
-                renderUsersList();
+                try {
+                    await createFirebaseAuthUser(username, code);
+                    await saveUserToFirestore(username, userData);
+
+                    credentialsDisplay.classList.remove('hidden');
+                    savedUsername.textContent = username;
+                    savedCode.textContent = code;
+                    registerForm.reset();
+                    renderTable();
+                    renderUsersList();
+                } catch (err) {
+                    console.error(err);
+                    alert('Error saving user: ' + err.message);
+                }
             });
 
             // Registered users management
@@ -350,112 +362,120 @@
             const saveUserBtn = document.getElementById('save-user');
 
             let editingUsername = null;
+            let editingUserData = null;
 
-            function renderUsersList() {
-                const users = JSON.parse(localStorage.getItem('vas_users') || '[]');
-                usersList.innerHTML = '';
-                if (users.length === 0) {
-                    usersList.innerHTML = '<p class="text-sm text-slate-400">No registered users yet.</p>';
-                    return;
+            async function renderUsersList() {
+                try {
+                    const users = await listUsersFromFirestore();
+                    usersList.innerHTML = '';
+                    if (users.length === 0) {
+                        usersList.innerHTML = '<p class="text-sm text-slate-400">No registered users yet.</p>';
+                        return;
+                    }
+                    users.forEach(user => {
+                        const div = document.createElement('div');
+                        div.className = 'p-4 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-between';
+                        div.innerHTML = `
+                            <div>
+                                <p class="text-sm font-semibold text-white">${user.username}</p>
+                                <p class="text-xs text-slate-400">Total: ${(user.totalUsd || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</p>
+                                ${user.alert ? `<p class="text-xs text-amber-400 mt-1">Alert: ${user.alert}</p>` : ''}
+                            </div>
+                            <button class="edit-user-btn px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs hover:bg-cyan-500/20" data-username="${user.username}">Edit</button>
+                        `;
+                        usersList.appendChild(div);
+                    });
+
+                    document.querySelectorAll('.edit-user-btn').forEach(btn => {
+                        btn.addEventListener('click', () => openEditUser(btn.getAttribute('data-username')));
+                    });
+                    initLucide();
+                } catch (err) {
+                    console.error(err);
+                    usersList.innerHTML = '<p class="text-sm text-red-400">Error loading users.</p>';
                 }
-                users.forEach(user => {
-                    const div = document.createElement('div');
-                    div.className = 'p-4 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-between';
-                    div.innerHTML = `
-                        <div>
-                            <p class="text-sm font-semibold text-white">${user.username}</p>
-                            <p class="text-xs text-slate-400">Total: ${user.totalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</p>
-                            ${user.alert ? `<p class="text-xs text-amber-400 mt-1">Alert: ${user.alert}</p>` : ''}
-                        </div>
-                        <button class="edit-user-btn px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs hover:bg-cyan-500/20" data-username="${user.username}">Edit</button>
-                    `;
-                    usersList.appendChild(div);
-                });
-
-                document.querySelectorAll('.edit-user-btn').forEach(btn => {
-                    btn.addEventListener('click', () => openEditUser(btn.getAttribute('data-username')));
-                });
-                initLucide();
             }
 
-            function openEditUser(username) {
-                const users = JSON.parse(localStorage.getItem('vas_users') || '[]');
-                const user = users.find(u => u.username === username);
-                if (!user) return;
-                editingUsername = username;
-                editUsername.value = user.username;
-                editAlert.value = user.alert || '';
+            async function openEditUser(username) {
+                try {
+                    const user = await getUserFromFirestore(username);
+                    if (!user) return;
+                    editingUsername = username;
+                    editingUserData = user;
+                    editUsername.value = user.username;
+                    editAlert.value = user.alert || '';
 
-                editAssets.innerHTML = '';
-                if (user.assets && user.assets.length > 0) {
-                    user.assets.forEach((asset, idx) => {
-                        const div = document.createElement('div');
-                        div.className = 'p-3 rounded-lg bg-slate-900/50 border border-slate-700/50';
-                        div.innerHTML = `
-                            <p class="text-xs font-semibold text-white mb-2">${asset.name} (${asset.symbol})</p>
-                            <div class="grid grid-cols-2 gap-2">
-                                <div>
-                                    <label class="block text-[10px] text-slate-400 mb-1">Amount</label>
-                                    <input type="number" step="any" min="0" class="admin-input" data-idx="${idx}" data-field="amount" value="${asset.amount}">
+                    editAssets.innerHTML = '';
+                    if (user.assets && user.assets.length > 0) {
+                        user.assets.forEach((asset, idx) => {
+                            const div = document.createElement('div');
+                            div.className = 'p-3 rounded-lg bg-slate-900/50 border border-slate-700/50';
+                            div.innerHTML = `
+                                <p class="text-xs font-semibold text-white mb-2">${asset.name} (${asset.symbol})</p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[10px] text-slate-400 mb-1">Amount</label>
+                                        <input type="number" step="any" min="0" class="admin-input" data-idx="${idx}" data-field="amount" value="${asset.amount}">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] text-slate-400 mb-1">Wallet Address</label>
+                                        <input type="text" class="admin-input" data-idx="${idx}" data-field="wallet" value="${asset.wallet || ''}">
+                                    </div>
                                 </div>
-                                <div>
-                                    <label class="block text-[10px] text-slate-400 mb-1">Wallet Address</label>
-                                    <input type="text" class="admin-input" data-idx="${idx}" data-field="wallet" value="${asset.wallet || ''}">
-                                </div>
-                            </div>
-                        `;
-                        editAssets.appendChild(div);
-                    });
-                } else {
-                    editAssets.innerHTML = '<p class="text-sm text-slate-400">No assets for this user.</p>';
+                            `;
+                            editAssets.appendChild(div);
+                        });
+                    } else {
+                        editAssets.innerHTML = '<p class="text-sm text-slate-400">No assets for this user.</p>';
+                    }
+
+                    editModal.classList.remove('hidden');
+                    editModal.classList.add('flex');
+                    initLucide();
+                } catch (err) {
+                    console.error(err);
+                    alert('Error loading user: ' + err.message);
                 }
-
-                editModal.classList.remove('hidden');
-                editModal.classList.add('flex');
-                initLucide();
             }
 
             function closeEditUserModal() {
                 editModal.classList.add('hidden');
                 editModal.classList.remove('flex');
                 editingUsername = null;
+                editingUserData = null;
             }
 
-            saveUserBtn.addEventListener('click', () => {
-                if (!editingUsername) return;
-                const users = JSON.parse(localStorage.getItem('vas_users') || '[]');
-                const idx = users.findIndex(u => u.username === editingUsername);
-                if (idx === -1) return;
+            saveUserBtn.addEventListener('click', async () => {
+                if (!editingUsername || !editingUserData) return;
 
-                users[idx].alert = editAlert.value.trim();
+                const updates = { alert: editAlert.value.trim() };
                 const assetInputs = editAssets.querySelectorAll('[data-field]');
+                const assets = JSON.parse(JSON.stringify(editingUserData.assets || []));
                 assetInputs.forEach(input => {
                     const aidx = parseInt(input.getAttribute('data-idx'));
                     const field = input.getAttribute('data-field');
-                    if (users[idx].assets[aidx]) {
-                        if (field === 'amount') users[idx].assets[aidx].amount = parseFloat(input.value) || 0;
-                        if (field === 'wallet') users[idx].assets[aidx].wallet = input.value.trim();
+                    if (assets[aidx]) {
+                        if (field === 'amount') assets[aidx].amount = parseFloat(input.value) || 0;
+                        if (field === 'wallet') assets[aidx].wallet = input.value.trim();
                     }
                 });
+                updates.assets = assets;
 
-                // Recalculate total
                 let total = 0;
-                (users[idx].assets || []).forEach(asset => {
+                assets.forEach(asset => {
                     total += asset.amount * asset.price;
                 });
-                users[idx].totalUsd = total;
+                updates.totalUsd = total;
 
-                localStorage.setItem('vas_users', JSON.stringify(users));
-
-                // Update current user if it's the one being edited
-                const currentUser = JSON.parse(localStorage.getItem('vas_current_user') || 'null');
-                if (currentUser && currentUser.username === editingUsername) {
-                    localStorage.setItem('vas_current_user', JSON.stringify({ username: editingUsername, totalUsd: total }));
+                try {
+                    await updateUserInFirestore(editingUsername, updates);
+                    closeEditUserModal();
+                    renderUsersList();
+                    alert('User updated successfully.');
+                } catch (err) {
+                    console.error(err);
+                    alert('Error updating user: ' + err.message);
                 }
-
-                closeEditUserModal();
-                renderUsersList();
-                alert('User updated successfully.');
             });
 
             closeEditUser.addEventListener('click', closeEditUserModal);
