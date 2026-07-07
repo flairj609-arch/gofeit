@@ -1,8 +1,31 @@
 import { listenToUser, getVerification, signOutUser } from "./firebase-users.js";
+import { startPriceUpdates, subscribePrices, getPrice } from "./crypto-prices.js";
 
 let userDataCache = null;
 let verificationCache = null;
 let unsubscribeUser = null;
+let convertAndDisplay = null;
+let savedCurrency = null;
+
+function calculateLiveTotal(assets) {
+    if (!assets || !Array.isArray(assets)) return 0;
+    return assets.reduce((total, asset) => {
+        const symbolMap = { BTC: 'bitcoin', SOL: 'solana', USDT: 'tether', USDC: 'usd-coin', XRP: 'ripple', ADA: 'cardano', BNB: 'binancecoin', SUI: 'sui', ETH: 'ethereum' };
+        const coinId = symbolMap[asset.symbol] || asset.symbol?.toLowerCase();
+        const price = coinId ? getPrice(coinId) : (asset.price || 0);
+        return total + (asset.amount || 0) * price;
+    }, 0);
+}
+
+function updateBalanceDisplays(totalUsd) {
+    const headerBalance = document.getElementById('header-balance');
+    const portfolioBalance = document.getElementById('portfolio-balance');
+    const profileBalance = document.getElementById('profile-balance');
+    if (headerBalance) headerBalance.setAttribute('data-usd-value', totalUsd);
+    if (portfolioBalance) portfolioBalance.setAttribute('data-usd-value', totalUsd);
+    if (profileBalance) profileBalance.setAttribute('data-usd-value', totalUsd);
+    if (convertAndDisplay && savedCurrency) convertAndDisplay(savedCurrency);
+}
 
 function getCurrentUsername() {
     const raw = localStorage.getItem('vas_current_user');
@@ -22,17 +45,17 @@ export function getCurrentVerification() {
     return verificationCache;
 }
 
-export function initDashboardCommon(convertAndDisplay, savedCurrency, onVerificationLoaded) {
+export function initDashboardCommon(convertFn, currency, onVerificationLoaded) {
     const username = getCurrentUsername();
     if (!username) return;
 
+    convertAndDisplay = convertFn;
+    savedCurrency = currency;
+
     const userNameEl = document.getElementById('user-name');
     const securityNotice = document.getElementById('security-notice-text');
-    const headerBalance = document.getElementById('header-balance');
-    const portfolioBalance = document.getElementById('portfolio-balance');
     const profileName = document.getElementById('profile-name');
     const profileEmail = document.getElementById('profile-email');
-    const profileBalance = document.getElementById('profile-balance');
 
     if (userNameEl) userNameEl.textContent = username;
     if (profileName) profileName.textContent = username;
@@ -44,11 +67,15 @@ export function initDashboardCommon(convertAndDisplay, savedCurrency, onVerifica
             securityNotice.textContent = data.alert;
         }
 
-        if (data.totalUsd) {
-            if (headerBalance) headerBalance.setAttribute('data-usd-value', data.totalUsd);
-            if (portfolioBalance) portfolioBalance.setAttribute('data-usd-value', data.totalUsd);
-            if (profileBalance) profileBalance.setAttribute('data-usd-value', data.totalUsd);
-            if (convertAndDisplay && savedCurrency) convertAndDisplay(savedCurrency);
+        const liveTotal = calculateLiveTotal(data.assets);
+        updateBalanceDisplays(liveTotal);
+    });
+
+    startPriceUpdates();
+    subscribePrices(() => {
+        if (userDataCache) {
+            const liveTotal = calculateLiveTotal(userDataCache.assets);
+            updateBalanceDisplays(liveTotal);
         }
     });
 

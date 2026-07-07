@@ -171,42 +171,26 @@
             listUsersFromFirestore,
             signInAdmin
         } from "../js/firebase-users.js";
+        import {
+            getCoinList,
+            getPrice,
+            formatPrice,
+            startPriceUpdates,
+            subscribePrices
+        } from "../js/crypto-prices.js";
 
         const ADMIN_EMAIL = 'admin@vas.local';
-        const COINS = [
-            { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', wallet: 'BTC wallet' },
-            { id: 'solana', symbol: 'SOL', name: 'Solana', wallet: 'SOL wallet' },
-            { id: 'tether', symbol: 'USDT', name: 'Tether', wallet: 'USDT wallet' },
-            { id: 'usd-coin', symbol: 'USDC', name: 'USD Coin', wallet: 'USDC wallet' },
-            { id: 'ripple', symbol: 'XRP', name: 'XRP', wallet: 'XRP wallet' },
-            { id: 'cardano', symbol: 'ADA', name: 'Cardano', wallet: 'ADA wallet' },
-            { id: 'binancecoin', symbol: 'BNB', name: 'BNB', wallet: 'BNB wallet' },
-            { id: 'sui', symbol: 'SUI', name: 'Sui', wallet: 'SUI wallet' },
-            { id: 'ethereum', symbol: 'ETH', name: 'Ethereum', wallet: 'ETH wallet' }
-        ];
-
-        const FALLBACK_PRICES = {
-            bitcoin: 63316, solana: 81.41, tether: 0.99907, 'usd-coin': 0.999891,
-            ripple: 1.13, cardano: 0.179022, binancecoin: 578.29, sui: 0.742628, ethereum: 1779.53
-        };
-
-        let livePrices = {};
+        const COINS = getCoinList();
 
         function initLucide() {
             if (window.lucide) lucide.createIcons();
-        }
-
-        function formatPrice(price) {
-            if (price >= 1000) return price.toLocaleString('en-US', { maximumFractionDigits: 0 });
-            if (price >= 1) return price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 5 });
-            return price.toFixed(6);
         }
 
         function renderTable() {
             const tbody = document.getElementById('coins-table');
             tbody.innerHTML = '';
             COINS.forEach((coin, idx) => {
-                const price = livePrices[coin.id] || FALLBACK_PRICES[coin.id];
+                const price = getPrice(coin.id);
                 const row = document.createElement('tr');
                 row.className = 'border-b border-white/5';
                 row.innerHTML = `
@@ -214,7 +198,7 @@
                     <td class="py-2 pr-2"><input type="number" step="any" min="0" class="coin-input" data-idx="${idx}" data-field="amount" placeholder="0.0"></td>
                     <td class="py-2 pr-2 text-slate-300 whitespace-nowrap">@ ${formatPrice(price)} USD</td>
                     <td class="py-2 pr-2 text-slate-300 whitespace-nowrap" id="subtotal-${idx}">0 USD</td>
-                    <td class="py-2"><input type="text" class="wallet-input" data-idx="${idx}" data-field="wallet" placeholder="${coin.wallet}"></td>
+                    <td class="py-2"><input type="text" class="wallet-input" data-idx="${idx}" data-field="wallet" placeholder="${coin.symbol} wallet"></td>
                 `;
                 tbody.appendChild(row);
             });
@@ -224,24 +208,17 @@
         }
 
         function loadPrices() {
-            const ids = COINS.map(c => c.id).join(',');
-            fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd`)
-                .then(res => res.json())
-                .then(data => {
-                    COINS.forEach(c => livePrices[c.id] = data[c.id]?.usd || FALLBACK_PRICES[c.id]);
-                    renderTable();
-                })
-                .catch(() => {
-                    COINS.forEach(c => livePrices[c.id] = FALLBACK_PRICES[c.id]);
-                    renderTable();
-                });
+            startPriceUpdates();
+            subscribePrices(() => {
+                renderTable();
+            });
         }
 
         function attachInputListeners() {
             document.querySelectorAll('.coin-input').forEach(input => {
                 input.addEventListener('input', () => {
                     const idx = parseInt(input.getAttribute('data-idx'));
-                    const price = livePrices[COINS[idx].id] || FALLBACK_PRICES[COINS[idx].id];
+                    const price = getPrice(COINS[idx].id);
                     const amount = parseFloat(input.value) || 0;
                     const subtotal = amount * price;
                     document.getElementById(`subtotal-${idx}`).textContent = subtotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
@@ -254,7 +231,7 @@
             let total = 0;
             document.querySelectorAll('.coin-input').forEach(input => {
                 const idx = parseInt(input.getAttribute('data-idx'));
-                const price = livePrices[COINS[idx].id] || FALLBACK_PRICES[COINS[idx].id];
+                const price = getPrice(COINS[idx].id);
                 total += (parseFloat(input.value) || 0) * price;
             });
             document.getElementById('total-usd').textContent = total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
@@ -337,7 +314,7 @@
                             symbol: COINS[idx].symbol,
                             name: COINS[idx].name,
                             amount: amount,
-                            price: livePrices[COINS[idx].id] || FALLBACK_PRICES[COINS[idx].id],
+                            price: getPrice(COINS[idx].id),
                             wallet: walletInput.value.trim() || COINS[idx].wallet
                         });
                     }
