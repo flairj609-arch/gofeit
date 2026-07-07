@@ -326,8 +326,21 @@
                 const code = document.getElementById('reg-code').value.trim();
                 const alertMsg = document.getElementById('reg-alert').value.trim();
 
+                // Validate username - alphanumeric only
+                const usernameRegex = /^[a-zA-Z0-9]+$/;
+                if (!usernameRegex.test(username)) {
+                    alert('Username must contain only letters and numbers (no spaces or special characters).');
+                    return;
+                }
                 if (username.length < 3) {
                     alert('Username must be at least 3 characters.');
+                    return;
+                }
+
+                // Validate security code - alphanumeric only
+                const codeRegex = /^[a-zA-Z0-9]+$/;
+                if (!codeRegex.test(code)) {
+                    alert('Security code must contain only letters and numbers (no spaces or special characters).');
                     return;
                 }
                 if (code.length < 6) {
