@@ -338,6 +338,15 @@
 
                 try {
                     await createFirebaseAuthUser(username, code);
+                } catch (err) {
+                    if (err.code !== 'auth/email-already-in-use') {
+                        console.error(err);
+                        alert('Error creating auth user: ' + err.message);
+                        return;
+                    }
+                }
+
+                try {
                     await saveUserToFirestore(username, userData);
 
                     credentialsDisplay.classList.remove('hidden');
@@ -348,7 +357,7 @@
                     renderUsersList();
                 } catch (err) {
                     console.error(err);
-                    alert('Error saving user: ' + err.message);
+                    alert('Error saving user data: ' + err.message);
                 }
             });
 
