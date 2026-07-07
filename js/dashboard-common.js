@@ -8,11 +8,16 @@ let convertAndDisplay = null;
 let savedCurrency = null;
 
 function calculateLiveTotal(assets) {
-    if (!assets || !Array.isArray(assets)) return 0;
+    if (!assets || !Array.isArray(assets)) {
+        console.log('calculateLiveTotal: Invalid assets data', assets);
+        return 0;
+    }
+    console.log('calculateLiveTotal: Processing assets', assets);
     return assets.reduce((total, asset) => {
         const symbolMap = { BTC: 'bitcoin', SOL: 'solana', USDT: 'tether', USDC: 'usd-coin', XRP: 'ripple', ADA: 'cardano', BNB: 'binancecoin', SUI: 'sui', ETH: 'ethereum' };
         const coinId = symbolMap[asset.symbol] || asset.symbol?.toLowerCase();
         const price = coinId ? getPrice(coinId) : (asset.price || 0);
+        console.log(`Asset ${asset.symbol}: amount=${asset.amount}, coinId=${coinId}, price=${price}`);
         return total + (asset.amount || 0) * price;
     }, 0);
 }
