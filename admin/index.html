@@ -349,8 +349,8 @@
                         alert('Invalid username. Use only letters, numbers, and no spaces.');
                         return;
                     } else {
-                        console.error(err);
-                        alert('Error creating auth user: ' + err.message);
+                        console.error('Auth error:', err.code, err.message, err);
+                        alert('Auth error: ' + (err.code || 'unknown') + ' - ' + err.message);
                         return;
                     }
                 }
