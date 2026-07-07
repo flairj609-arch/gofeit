@@ -24,6 +24,12 @@ function updateBalanceDisplays(totalUsd) {
     if (convertAndDisplay && savedCurrency) convertAndDisplay(savedCurrency);
 }
 
+export function updatePortfolioValueLabels(currency) {
+    document.querySelectorAll('#portfolio-value-label').forEach(el => {
+        el.textContent = `Live Portfolio Value (${currency})`;
+    });
+}
+
 function getCurrentUsername() {
     const raw = localStorage.getItem('vas_current_user');
     if (!raw) return null;
