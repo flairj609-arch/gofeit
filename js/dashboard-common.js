@@ -18,12 +18,9 @@ function calculateLiveTotal(assets) {
 }
 
 function updateBalanceDisplays(totalUsd) {
-    const headerBalance = document.getElementById('header-balance');
-    const portfolioBalance = document.getElementById('portfolio-balance');
-    const profileBalance = document.getElementById('profile-balance');
-    if (headerBalance) headerBalance.setAttribute('data-usd-value', totalUsd);
-    if (portfolioBalance) portfolioBalance.setAttribute('data-usd-value', totalUsd);
-    if (profileBalance) profileBalance.setAttribute('data-usd-value', totalUsd);
+    document.querySelectorAll('[data-usd-value]').forEach(el => {
+        el.setAttribute('data-usd-value', totalUsd);
+    });
     if (convertAndDisplay && savedCurrency) convertAndDisplay(savedCurrency);
 }
 
