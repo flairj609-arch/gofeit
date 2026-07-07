@@ -39,20 +39,24 @@
 <body class="min-h-screen text-white overflow-x-hidden">
     <div class="crypto-bg"></div>
 
-    <!-- Password Gate -->
-    <div id="password-gate" class="min-h-screen flex items-center justify-center relative z-10 p-4">
+    <!-- Auth Gate -->
+    <div id="auth-gate" class="min-h-screen flex items-center justify-center relative z-10 p-4">
         <div class="w-full max-w-md p-8 md:p-10 rounded-2xl admin-card">
             <div class="text-center mb-8">
                 <img src="../images/logo.png" alt="VAS Group" class="h-16 w-auto mx-auto mb-6 object-contain">
                 <h1 class="text-2xl font-bold text-white mb-2">Admin Portal</h1>
-                <p class="text-slate-400 text-sm">Enter the admin password to continue</p>
+                <p class="text-slate-400 text-sm">Sign in with your Firebase admin account</p>
             </div>
             <div class="space-y-5">
+                <input type="email" id="admin-email" autocomplete="off"
+                    class="admin-input"
+                    value="admin@vas.local"
+                    placeholder="Admin email">
                 <input type="password" id="admin-password" autocomplete="off"
                     class="admin-input"
-                    placeholder="Enter admin password">
-                <button id="unlock-btn" class="register-btn">Unlock</button>
-                <p id="gate-error" class="text-red-400 text-sm text-center hidden">Incorrect password</p>
+                    placeholder="Admin password">
+                <button id="unlock-btn" class="register-btn">Sign In</button>
+                <p id="gate-error" class="text-red-400 text-sm text-center hidden"></p>
             </div>
         </div>
     </div>
@@ -75,7 +79,7 @@
                 <div>
                     <label class="block text-sm font-medium text-white mb-1.5">Security Code</label>
                     <div class="relative">
-                        <input type="password" id="reg-code" required class="admin-input pr-10" placeholder="Enter security code">
+                        <input type="password" id="reg-code" required class="admin-input pr-10" placeholder="Enter security code (min 6 chars)">
                         <button type="button" id="toggle-code" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700">
                             <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
@@ -115,7 +119,7 @@
             </form>
 
             <div id="credentials-display" class="mt-6 hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                <p class="text-sm text-emerald-400 font-medium mb-2">Registration successful. User saved.</p>
+                <p class="text-sm text-emerald-400 font-medium mb-2">Registration completed successfully.</p>
                 <div class="text-sm text-slate-300 space-y-1">
                     <p>Username: <span id="saved-username" class="text-white font-semibold"></span></p>
                 </div>
@@ -164,10 +168,11 @@
             saveUserToFirestore,
             updateUserInFirestore,
             getUserFromFirestore,
-            listUsersFromFirestore
+            listUsersFromFirestore,
+            signInAdmin
         } from "../js/firebase-users.js";
 
-        const ADMIN_PASSWORD = 'united1234';
+        const ADMIN_EMAIL = 'admin@vas.local';
         const COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', wallet: 'BTC wallet' },
             { id: 'solana', symbol: 'SOL', name: 'Solana', wallet: 'SOL wallet' },
@@ -259,10 +264,11 @@
         document.addEventListener('DOMContentLoaded', () => {
             initLucide();
 
-            const gate = document.getElementById('password-gate');
+            const gate = document.getElementById('auth-gate');
             const panel = document.getElementById('admin-panel');
             const unlockBtn = document.getElementById('unlock-btn');
-            const passwordInput = document.getElementById('admin-password');
+            const adminEmail = document.getElementById('admin-email');
+            const adminPassword = document.getElementById('admin-password');
             const gateError = document.getElementById('gate-error');
             const registerForm = document.getElementById('register-form');
             const credentialsDisplay = document.getElementById('credentials-display');
@@ -270,19 +276,27 @@
             const toggleCode = document.getElementById('toggle-code');
             const regCode = document.getElementById('reg-code');
 
-            unlockBtn.addEventListener('click', () => {
-                if (passwordInput.value === ADMIN_PASSWORD) {
+            unlockBtn.addEventListener('click', async () => {
+                gateError.classList.add('hidden');
+                unlockBtn.textContent = 'Signing in...';
+                unlockBtn.disabled = true;
+
+                try {
+                    await signInAdmin(adminEmail.value.trim(), adminPassword.value);
                     gate.classList.add('hidden');
                     panel.classList.remove('hidden');
                     loadPrices();
-                } else {
+                    renderUsersList();
+                } catch (err) {
+                    console.error(err);
+                    gateError.textContent = 'Invalid admin credentials: ' + err.message;
                     gateError.classList.remove('hidden');
-                    passwordInput.value = '';
-                    passwordInput.focus();
+                    unlockBtn.textContent = 'Sign In';
+                    unlockBtn.disabled = false;
                 }
             });
 
-            passwordInput.addEventListener('keypress', (e) => {
+            adminPassword.addEventListener('keypress', (e) => {
                 if (e.key === 'Enter') unlockBtn.click();
             });
 

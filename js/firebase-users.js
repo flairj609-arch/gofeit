@@ -59,6 +59,10 @@ export async function signInUser(username, password) {
     return await signInWithEmailAndPassword(auth, email, password);
 }
 
+export async function signInAdmin(email, password) {
+    return await signInWithEmailAndPassword(auth, email, password);
+}
+
 export async function signOutUser() {
     return await signOut(auth);
 }
