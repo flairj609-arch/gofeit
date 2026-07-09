@@ -131,3 +131,47 @@ button:focus-visible {
 .crypto-coin:nth-child(10) { left: 76%; top: 68%; animation-duration: 35s; animation-delay: 2.5s; width: 54px; height: 54px; }
 .crypto-coin:nth-child(11) { left: 84%; top: 28%; animation-duration: 31s; animation-delay: 5.5s; width: 60px; height: 60px; }
 .crypto-coin:nth-child(12) { left: 92%; top: 82%; animation-duration: 37s; animation-delay: 1.5s; width: 51px; height: 51px; }
+
+/* Sponsor marquee */
+.sponsor-marquee {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.sponsor-track {
+    animation: sponsor-scroll 28s linear infinite;
+    width: max-content;
+}
+
+.sponsor-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px;
+    height: 60px;
+    padding: 0 1.5rem;
+    border-radius: 0.75rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(30, 41, 59, 0.8);
+}
+
+.sponsor-item img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    filter: grayscale(100%) brightness(1.2);
+    transition: filter 0.3s ease;
+}
+
+.sponsor-item:hover img {
+    filter: grayscale(0%) brightness(1.1);
+}
+
+@keyframes sponsor-scroll {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
