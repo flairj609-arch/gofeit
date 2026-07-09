@@ -12,7 +12,8 @@ import {
     getDocs,
     updateDoc,
     deleteDoc,
-    onSnapshot
+    onSnapshot,
+    arrayUnion
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { auth, db } from "./firebase-app.js";
 
@@ -74,6 +75,14 @@ export function listenToUser(username, callback) {
     const ref = doc(db, "users", username.toLowerCase().trim());
     return onSnapshot(ref, (snap) => {
         if (snap.exists()) callback(snap.data());
+    });
+}
+
+export async function addTransaction(username, transaction) {
+    const ref = doc(db, "users", username.toLowerCase().trim());
+    await updateDoc(ref, {
+        transactions: arrayUnion(transaction),
+        updatedAt: new Date().toISOString()
     });
 }
 

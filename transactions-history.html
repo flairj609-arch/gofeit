@@ -596,14 +596,22 @@
                     const coin = getCoinBySymbol(tx.asset) || { id: tx.asset.toLowerCase(), symbol: tx.asset, name: tx.asset };
                     const img = getCoinImage(coin.id) || `https://assets.coincap.io/assets/icons/${tx.asset.toLowerCase()}@2x.png`;
                     const amount = typeof tx.amount === 'number' ? tx.amount.toFixed(8).replace(/\.?0+$/, '') : tx.amount;
+                    const isWithdrawal = (tx.type || '').toLowerCase() === 'withdrawal';
+                    const typeIcon = isWithdrawal ? 'arrow-up-right' : 'arrow-down-left';
+                    const typeColor = isWithdrawal ? 'text-red-400' : 'text-emerald-400';
+                    const typeBg = isWithdrawal ? 'bg-red-500/10' : 'bg-emerald-500/10';
+                    const typeLabel = isWithdrawal ? 'Withdrawal' : 'Deposit';
+                    const statusClass = (tx.status || '').toLowerCase() === 'pending' ? 'badge-yellow' : 'badge-green';
+                    const statusText = tx.status || 'Pending';
+                    const dateStr = tx.date ? new Date(tx.date).toLocaleString() : '';
                     const row = document.createElement('tr');
                     row.className = 'border-b border-slate-800/30 hover:bg-slate-800/20 transition-colors';
                     row.innerHTML = `
-                        <td class="py-4 text-slate-300">${tx.date || ''}</td>
+                        <td class="py-4 text-slate-300">${dateStr}</td>
                         <td class="py-4">
                             <div class="flex items-center gap-2">
-                                <div class="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center"><i data-lucide="arrow-down-left" class="w-3.5 h-3.5 text-emerald-400"></i></div>
-                                <span class="text-slate-300">${tx.type || 'Deposit'}</span>
+                                <div class="w-6 h-6 rounded-full ${typeBg} flex items-center justify-center"><i data-lucide="${typeIcon}" class="w-3.5 h-3.5 ${typeColor}"></i></div>
+                                <span class="text-slate-300">${typeLabel}</span>
                             </div>
                         </td>
                         <td class="py-4">
@@ -616,7 +624,7 @@
                             </div>
                         </td>
                         <td class="py-4 text-white font-medium">${amount} ${tx.asset}</td>
-                        <td class="py-4"><span class="badge-yellow px-2.5 py-1 rounded-full text-[10px] font-medium">${tx.status || 'Pending'}</span></td>
+                        <td class="py-4"><span class="${statusClass} px-2.5 py-1 rounded-full text-[10px] font-medium">${statusText}</span></td>
                     `;
                     tbody.appendChild(row);
                 });

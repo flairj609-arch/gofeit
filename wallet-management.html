@@ -429,17 +429,8 @@
                                     <th class="py-2 font-medium text-right">Withdraw</th>
                                 </tr>
                             </thead>
-                            <tbody class="text-sm">
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="BTC"><div><p class="text-white font-medium text-xs">Bitcoin</p><p class="text-[10px] text-slate-500">BTC</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Withdraw</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="ETH"><div><p class="text-white font-medium text-xs">Ethereum</p><p class="text-[10px] text-slate-500">ETH</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Withdraw</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="BNB"><div><p class="text-white font-medium text-xs">BNB</p><p class="text-[10px] text-slate-500">BNB</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Withdraw</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="SOL"><div><p class="text-white font-medium text-xs">Solana</p><p class="text-[10px] text-slate-500">SOL</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Withdraw</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="USDT"><div><p class="text-white font-medium text-xs">Tether</p><p class="text-[10px] text-slate-500">USDT</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Withdraw</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="USDC"><div><p class="text-white font-medium text-xs">USD Coin</p><p class="text-[10px] text-slate-500">USDC</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Withdraw</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="ADA"><div><p class="text-white font-medium text-xs">Cardano</p><p class="text-[10px] text-slate-500">ADA</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Withdraw</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="TRX"><div><p class="text-white font-medium text-xs">Tron</p><p class="text-[10px] text-slate-500">TRX</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Withdraw</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="XRP"><div><p class="text-white font-medium text-xs">XRP</p><p class="text-[10px] text-slate-500">XRP</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Withdraw</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="SUI"><div><p class="text-white font-medium text-xs">Sui</p><p class="text-[10px] text-slate-500">SUI</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Withdraw</button></td></tr>
+                            <tbody id="withdrawal-table-body" class="text-sm">
+                                <!-- Populated dynamically from user assets -->
                             </tbody>
                         </table>
                         <div class="mt-4 p-3 rounded-lg bg-slate-800/40 border border-slate-700/40 text-xs text-slate-500 leading-relaxed">
@@ -466,9 +457,56 @@
         </div>
     </div>
 
+    <!-- Withdrawal Modal -->
+    <div id="withdrawal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-2xl bg-[#0f172a] border border-slate-700 shadow-2xl p-6">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <img id="withdrawal-icon" src="" class="w-10 h-10 rounded-full" alt="">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Send <span id="withdrawal-symbol"></span></h3>
+                        <p class="text-sm text-slate-400">Balance: <span id="withdrawal-balance"></span></p>
+                    </div>
+                </div>
+                <button id="close-withdrawal" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="mb-5">
+                <p class="text-sm font-medium text-white mb-2">Network (Auto-selected)</p>
+                <div class="p-3 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="withdrawal-network" class="text-sm text-white">Bitcoin Network</span>
+                    </div>
+                    <span class="text-xs text-slate-400">Auto</span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-white mb-2">Recipient Address <span class="text-red-400">*</span></label>
+                <input id="withdrawal-address" type="text" placeholder="Enter wallet address" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50">
+            </div>
+
+            <div class="mb-5">
+                <label class="block text-sm font-medium text-white mb-2">Amount <span class="text-red-400">*</span></label>
+                <div class="relative">
+                    <input id="withdrawal-amount" type="number" step="0.00000001" placeholder="0.00" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50">
+                    <button id="withdrawal-max" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-cyan-400 hover:text-cyan-300">Max</button>
+                </div>
+                <div class="flex items-center justify-between mt-2 text-xs text-slate-400">
+                    <span>Available: <span id="withdrawal-available"></span></span>
+                </div>
+            </div>
+
+            <button id="submit-withdrawal" class="w-full py-3.5 rounded-xl bg-slate-700 text-slate-300 font-medium text-sm cursor-not-allowed" disabled>Review Transaction</button>
+            <p id="withdrawal-error" class="mt-3 text-xs text-red-400 text-center hidden"></p>
+            <p id="withdrawal-success" class="mt-3 text-xs text-emerald-400 text-center hidden"></p>
+        </div>
+    </div>
+
         <script type="module">
         import { initDashboardCommon, updatePortfolioValueLabels } from "./js/dashboard-common.js";
-        import { listenToUser, getVerification, onUserAuthChange } from "./js/firebase-users.js";
+        import { listenToUser, getVerification, onUserAuthChange, addTransaction } from "./js/firebase-users.js";
 
         const TICKER_COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -786,12 +824,13 @@
                 }
             });
 
-            // Listen to user assets for deposit modal
+            // Listen to user assets for deposit/withdrawal tables
             const username = getCurrentUsername();
             if (username) {
                 listenToUser(username, (data) => {
                     userAssets = data.assets || [];
                     renderDepositTable();
+                    renderWithdrawalTable();
                     if (lastPriceData) updateTokenCards(lastPriceData);
                 });
             }
@@ -894,6 +933,192 @@
             }
 
             renderDepositTable();
+
+            // Withdrawal modal
+            const withdrawalModal = document.getElementById('withdrawal-modal');
+            const closeWithdrawal = document.getElementById('close-withdrawal');
+            const withdrawalAddress = document.getElementById('withdrawal-address');
+            const withdrawalAmount = document.getElementById('withdrawal-amount');
+            const withdrawalMax = document.getElementById('withdrawal-max');
+            const withdrawalSubmit = document.getElementById('submit-withdrawal');
+            const withdrawalError = document.getElementById('withdrawal-error');
+            const withdrawalSuccess = document.getElementById('withdrawal-success');
+            const withdrawalIcon = document.getElementById('withdrawal-icon');
+            const withdrawalSymbolEl = document.getElementById('withdrawal-symbol');
+            const withdrawalBalanceEl = document.getElementById('withdrawal-balance');
+            const withdrawalAvailableEl = document.getElementById('withdrawal-available');
+            const withdrawalNetworkEl = document.getElementById('withdrawal-network');
+
+            let currentWithdrawalSymbol = '';
+            let currentWithdrawalBalance = 0;
+
+            function renderWithdrawalTable() {
+                const tbody = document.getElementById('withdrawal-table-body');
+                if (!tbody) return;
+                tbody.innerHTML = '';
+
+                if (userAssets.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="2" class="py-4 text-sm text-slate-500 text-center">No assets available for withdrawal. Contact admin to add assets.</td></tr>';
+                    return;
+                }
+
+                userAssets.forEach(asset => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b border-slate-800/30';
+                    tr.innerHTML = `
+                        <td class="py-3">
+                            <div class="flex items-center gap-2">
+                                <img src="${getCoinLogoUrl(asset.symbol)}" class="w-6 h-6 rounded-full token-logo" alt="${asset.symbol}" onerror="this.style.display='none'">
+                                <div>
+                                    <p class="text-white font-medium text-xs">${asset.name || asset.symbol}</p>
+                                    <p class="text-[10px] text-slate-500">${asset.symbol}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3 text-right">
+                            <button class="withdraw-btn px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60" data-symbol="${asset.symbol}">Withdraw</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                document.querySelectorAll('.withdraw-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const symbol = btn.getAttribute('data-symbol');
+                        if (symbol) openWithdrawalModal(symbol);
+                    });
+                });
+            }
+
+            function getNetworkName(symbol) {
+                const map = {
+                    BTC: 'Bitcoin Network',
+                    ETH: 'Ethereum Network (ERC-20)',
+                    BNB: 'BNB Smart Chain (BEP-20)',
+                    SOL: 'Solana Network',
+                    USDT: 'TRC20 Network',
+                    USDC: 'TRC20 Network',
+                    ADA: 'Cardano Network',
+                    TRX: 'TRON Network (TRC-20)',
+                    XRP: 'Ripple Network',
+                    SUI: 'Sui Network'
+                };
+                return map[symbol] || `${symbol} Network`;
+            }
+
+            function openWithdrawalModal(symbol) {
+                const userAsset = userAssets.find(a => a.symbol === symbol);
+                if (!userAsset) return;
+
+                currentWithdrawalSymbol = symbol;
+                currentWithdrawalBalance = userAsset.amount || 0;
+
+                withdrawalIcon.src = getCoinLogoUrl(symbol);
+                withdrawalIcon.alt = symbol;
+                withdrawalSymbolEl.textContent = symbol;
+                withdrawalBalanceEl.textContent = `${currentWithdrawalBalance.toFixed(8).replace(/\.?0+$/, '')} ${symbol}`;
+                withdrawalAvailableEl.textContent = `${currentWithdrawalBalance.toFixed(8).replace(/\.?0+$/, '')} ${symbol}`;
+                withdrawalNetworkEl.textContent = getNetworkName(symbol);
+                withdrawalAddress.value = '';
+                withdrawalAmount.value = '';
+                withdrawalError.classList.add('hidden');
+                withdrawalSuccess.classList.add('hidden');
+                updateWithdrawalSubmit();
+
+                withdrawalModal.classList.remove('hidden');
+                withdrawalModal.classList.add('flex');
+                if (window.lucide) lucide.createIcons();
+            }
+
+            function closeWithdrawalModal() {
+                withdrawalModal.classList.add('hidden');
+                withdrawalModal.classList.remove('flex');
+                currentWithdrawalSymbol = '';
+                currentWithdrawalBalance = 0;
+            }
+
+            if (closeWithdrawal) closeWithdrawal.addEventListener('click', closeWithdrawalModal);
+            withdrawalModal.addEventListener('click', (e) => {
+                if (e.target === withdrawalModal) closeWithdrawalModal();
+            });
+
+            function updateWithdrawalSubmit() {
+                const address = (withdrawalAddress.value || '').trim();
+                const amount = parseFloat(withdrawalAmount.value);
+                const valid = address !== '' && !isNaN(amount) && amount > 0 && amount <= currentWithdrawalBalance;
+
+                if (valid) {
+                    withdrawalSubmit.disabled = false;
+                    withdrawalSubmit.className = 'w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-medium text-sm hover:from-cyan-400 hover:to-blue-400';
+                } else {
+                    withdrawalSubmit.disabled = true;
+                    withdrawalSubmit.className = 'w-full py-3.5 rounded-xl bg-slate-700 text-slate-300 font-medium text-sm cursor-not-allowed';
+                }
+            }
+
+            withdrawalAddress.addEventListener('input', updateWithdrawalSubmit);
+            withdrawalAmount.addEventListener('input', updateWithdrawalSubmit);
+
+            withdrawalMax.addEventListener('click', () => {
+                if (currentWithdrawalBalance > 0) {
+                    withdrawalAmount.value = currentWithdrawalBalance.toFixed(8).replace(/\.?0+$/, '');
+                    updateWithdrawalSubmit();
+                }
+            });
+
+            withdrawalSubmit.addEventListener('click', async () => {
+                const address = (withdrawalAddress.value || '').trim();
+                const amount = parseFloat(withdrawalAmount.value);
+
+                if (!address) {
+                    withdrawalError.textContent = 'Please enter a recipient address.';
+                    withdrawalError.classList.remove('hidden');
+                    return;
+                }
+                if (isNaN(amount) || amount <= 0) {
+                    withdrawalError.textContent = 'Please enter a valid amount.';
+                    withdrawalError.classList.remove('hidden');
+                    return;
+                }
+                if (amount > currentWithdrawalBalance) {
+                    withdrawalError.textContent = 'Amount exceeds available balance.';
+                    withdrawalError.classList.remove('hidden');
+                    return;
+                }
+
+                const username = getCurrentUsername();
+                if (!username) {
+                    withdrawalError.textContent = 'User not authenticated.';
+                    withdrawalError.classList.remove('hidden');
+                    return;
+                }
+
+                try {
+                    const transaction = {
+                        type: 'Withdrawal',
+                        asset: currentWithdrawalSymbol,
+                        amount: amount,
+                        address: address,
+                        status: 'Pending',
+                        date: new Date().toISOString(),
+                        timestamp: Date.now()
+                    };
+                    await addTransaction(username, transaction);
+                    withdrawalError.classList.add('hidden');
+                    withdrawalSuccess.textContent = 'Withdrawal request submitted. Awaiting admin approval.';
+                    withdrawalSuccess.classList.remove('hidden');
+                    withdrawalAddress.value = '';
+                    withdrawalAmount.value = '';
+                    updateWithdrawalSubmit();
+                    setTimeout(closeWithdrawalModal, 2000);
+                } catch (err) {
+                    console.error('Error submitting withdrawal:', err);
+                    withdrawalError.textContent = 'Failed to submit withdrawal. Please try again.';
+                    withdrawalError.classList.remove('hidden');
+                }
+            });
+
+            renderWithdrawalTable();
 
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');
