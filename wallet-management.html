@@ -409,17 +409,8 @@
                                     <th class="py-2 font-medium text-right">Deposit</th>
                                 </tr>
                             </thead>
-                            <tbody class="text-sm">
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="BTC"><div><p class="text-white font-medium text-xs">Bitcoin</p><p class="text-[10px] text-slate-500">BTC</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Deposit</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="ETH"><div><p class="text-white font-medium text-xs">Ethereum</p><p class="text-[10px] text-slate-500">ETH</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Deposit</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="BNB"><div><p class="text-white font-medium text-xs">BNB</p><p class="text-[10px] text-slate-500">BNB</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Deposit</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="SOL"><div><p class="text-white font-medium text-xs">Solana</p><p class="text-[10px] text-slate-500">SOL</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Deposit</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="USDT"><div><p class="text-white font-medium text-xs">Tether</p><p class="text-[10px] text-slate-500">USDT</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Deposit</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="USDC"><div><p class="text-white font-medium text-xs">USD Coin</p><p class="text-[10px] text-slate-500">USDC</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Deposit</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="ADA"><div><p class="text-white font-medium text-xs">Cardano</p><p class="text-[10px] text-slate-500">ADA</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Deposit</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="TRX"><div><p class="text-white font-medium text-xs">Tron</p><p class="text-[10px] text-slate-500">TRX</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Deposit</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="XRP"><div><p class="text-white font-medium text-xs">XRP</p><p class="text-[10px] text-slate-500">XRP</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Deposit</button></td></tr>
-                                <tr class="border-b border-slate-800/30"><td class="py-3"><div class="flex items-center gap-2"><img src="" class="w-6 h-6 rounded-full token-logo" alt="SUI"><div><p class="text-white font-medium text-xs">Sui</p><p class="text-[10px] text-slate-500">SUI</p></div></div></td><td class="py-3 text-right"><button class="px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60">Deposit</button></td></tr>
+                            <tbody id="deposit-table-body" class="text-sm">
+                                <!-- Populated dynamically from user assets -->
                             </tbody>
                         </table>
                         <div class="mt-4 p-3 rounded-lg bg-slate-800/40 border border-slate-700/40 text-xs text-slate-500 leading-relaxed">
@@ -800,7 +791,7 @@
             if (username) {
                 listenToUser(username, (data) => {
                     userAssets = data.assets || [];
-                    updateDepositButtons();
+                    renderDepositTable();
                     if (lastPriceData) updateTokenCards(lastPriceData);
                 });
             }
@@ -863,34 +854,46 @@
                 if (e.target === depositModal) closeDepositModal();
             });
 
-            function updateDepositButtons() {
-                document.querySelectorAll('#deposit-table tbody tr').forEach(row => {
-                    const symbolImg = row.querySelector('img.token-logo');
-                    const symbol = symbolImg ? symbolImg.alt : '';
-                    const btn = row.querySelector('button');
-                    if (!btn || !symbol) return;
+            function renderDepositTable() {
+                const tbody = document.getElementById('deposit-table-body');
+                if (!tbody) return;
+                tbody.innerHTML = '';
 
-                    // Only enable deposit if the admin has added this asset with a wallet address
-                    const userAsset = userAssets.find(a => a.symbol === symbol);
-                    const hasWallet = userAsset && userAsset.wallet && userAsset.wallet.trim() !== '';
+                const assetsWithWallet = userAssets.filter(a => a.wallet && a.wallet.trim() !== '');
+                if (assetsWithWallet.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="2" class="py-4 text-sm text-slate-500 text-center">No deposit addresses configured. Contact admin to add assets.</td></tr>';
+                    return;
+                }
 
-                    // Replace button to remove old listeners
-                    const newBtn = btn.cloneNode(true);
-                    btn.parentNode.replaceChild(newBtn, btn);
+                assetsWithWallet.forEach(asset => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b border-slate-800/30';
+                    tr.innerHTML = `
+                        <td class="py-3">
+                            <div class="flex items-center gap-2">
+                                <img src="${getCoinLogoUrl(asset.symbol)}" class="w-6 h-6 rounded-full token-logo" alt="${asset.symbol}" onerror="this.style.display='none'">
+                                <div>
+                                    <p class="text-white font-medium text-xs">${asset.name || asset.symbol}</p>
+                                    <p class="text-[10px] text-slate-500">${asset.symbol}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3 text-right">
+                            <button class="deposit-btn px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60" data-symbol="${asset.symbol}">Deposit</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
 
-                    if (hasWallet) {
-                        newBtn.className = 'px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60 cursor-pointer';
-                        newBtn.disabled = false;
-                        newBtn.addEventListener('click', () => openDepositModal(symbol));
-                    } else {
-                        newBtn.className = 'px-4 py-1.5 rounded-lg bg-slate-800/30 border border-slate-700/30 text-xs text-slate-600 cursor-not-allowed';
-                        newBtn.disabled = true;
-                        newBtn.textContent = 'Deposit';
-                    }
+                document.querySelectorAll('.deposit-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const symbol = btn.getAttribute('data-symbol');
+                        if (symbol) openDepositModal(symbol);
+                    });
                 });
             }
 
-            updateDepositButtons();
+            renderDepositTable();
 
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');
