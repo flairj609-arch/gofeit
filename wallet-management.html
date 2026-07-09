@@ -812,29 +812,28 @@
             const depositList = document.getElementById('deposit-list');
             const closeDeposit = document.getElementById('close-deposit');
 
-            function openDepositModal() {
+            function openDepositModal(symbol) {
+                const tickerCoin = TICKER_COINS.find(c => c.symbol === symbol);
+                const userAsset = userAssets.find(a => a.symbol === symbol);
+                const name = userAsset?.name || tickerCoin?.name || symbol;
+                const wallet = userAsset?.wallet || '';
+
                 depositList.innerHTML = '';
-                if (userAssets.length === 0) {
-                    depositList.innerHTML = '<p class="text-sm text-slate-400">No wallet addresses configured. Please contact support.</p>';
-                } else {
-                    userAssets.forEach(asset => {
-                        const div = document.createElement('div');
-                        div.className = 'p-3 rounded-xl bg-slate-800/50 border border-slate-700/50';
-                        div.innerHTML = `
-                            <div class="flex items-center gap-2 mb-2">
-                                <img src="${getCoinLogoUrl(asset.symbol)}" class="w-6 h-6 rounded-full" alt="${asset.symbol}">
-                                <div>
-                                    <p class="text-xs font-medium text-white">${asset.name || asset.symbol} (${asset.symbol})</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <input type="text" readonly value="${asset.wallet || ''}" class="flex-1 bg-slate-900/80 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-300 truncate" id="wallet-${asset.symbol}">
-                                <button class="copy-wallet px-3 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs hover:bg-cyan-500/20" data-target="wallet-${asset.symbol}">Copy</button>
-                            </div>
-                        `;
-                        depositList.appendChild(div);
-                    });
-                }
+                const div = document.createElement('div');
+                div.className = 'p-3 rounded-xl bg-slate-800/50 border border-slate-700/50';
+                div.innerHTML = `
+                    <div class="flex items-center gap-2 mb-2">
+                        <img src="${getCoinLogoUrl(symbol)}" class="w-6 h-6 rounded-full" alt="${symbol}" onerror="this.style.display='none'">
+                        <div>
+                            <p class="text-xs font-medium text-white">${name} (${symbol})</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" readonly value="${wallet}" placeholder="No address configured" class="flex-1 bg-slate-900/80 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-300 truncate" id="wallet-${symbol}">
+                        <button class="copy-wallet px-3 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs hover:bg-cyan-500/20" data-target="wallet-${symbol}">Copy</button>
+                    </div>
+                `;
+                depositList.appendChild(div);
                 depositModal.classList.remove('hidden');
                 depositModal.classList.add('flex');
                 if (window.lucide) lucide.createIcons();
@@ -864,8 +863,13 @@
             });
 
             // Attach deposit button handlers
-            document.querySelectorAll('#deposit-table tbody button').forEach(btn => {
-                btn.addEventListener('click', openDepositModal);
+            document.querySelectorAll('#deposit-table tbody tr').forEach(row => {
+                const symbolImg = row.querySelector('img.token-logo');
+                const symbol = symbolImg ? symbolImg.alt : '';
+                const btn = row.querySelector('button');
+                if (btn && symbol) {
+                    btn.addEventListener('click', () => openDepositModal(symbol));
+                }
             });
 
             const menuToggle = document.getElementById('menu-toggle');
