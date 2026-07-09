@@ -1,5 +1,6 @@
 {
     "en": {
+        "nav.home": "Home",
         "nav.services": "Services",
         "nav.about": "About",
         "nav.approach": "Approach",
@@ -72,6 +73,7 @@
         "lang.fr": "FR"
     },
     "fr": {
+        "nav.home": "Accueil",
         "nav.services": "Services",
         "nav.about": "À propos",
         "nav.approach": "Méthode",
