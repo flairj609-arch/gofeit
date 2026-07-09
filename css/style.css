@@ -85,8 +85,8 @@ button:focus-visible {
     position: absolute;
     width: 60px;
     height: 60px;
-    opacity: 0.32;
-    filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.55)) drop-shadow(0 0 36px rgba(34, 211, 238, 0.25));
+    opacity: 0.22;
+    filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.45)) drop-shadow(0 0 28px rgba(34, 211, 238, 0.2));
     animation: float-coin ease-in-out infinite;
     will-change: transform;
 }
