@@ -78,17 +78,16 @@ button:focus-visible {
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    z-index: -1;
-    background: linear-gradient(180deg, #0b1120 0%, #0f172a 50%, #0b1120 100%);
+    z-index: 1;
 }
 
 .crypto-coin {
     position: absolute;
     width: 60px;
     height: 60px;
-    opacity: 0.12;
-    filter: drop-shadow(0 0 10px rgba(135, 206, 235, 0.25));
-    animation: drift-coin linear infinite;
+    opacity: 0.32;
+    filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.55)) drop-shadow(0 0 36px rgba(34, 211, 238, 0.25));
+    animation: float-coin ease-in-out infinite;
     will-change: transform;
 }
 
@@ -99,24 +98,36 @@ button:focus-visible {
     border-radius: 50%;
 }
 
-@keyframes drift-coin {
+@keyframes float-coin {
     0% {
-        transform: translateY(0) rotate(0deg);
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    20% {
+        transform: translate3d(12px, -30px, 0) rotate(72deg);
+    }
+    40% {
+        transform: translate3d(-18px, 20px, 0) rotate(144deg);
+    }
+    60% {
+        transform: translate3d(25px, 35px, 0) rotate(216deg);
+    }
+    80% {
+        transform: translate3d(-10px, -20px, 0) rotate(288deg);
     }
     100% {
-        transform: translateY(-120vh) rotate(360deg);
+        transform: translate3d(0, 0, 0) rotate(360deg);
     }
 }
 
-.crypto-coin:nth-child(1) { left: 4%; animation-duration: 34s; animation-delay: 0s; width: 66px; height: 66px; }
-.crypto-coin:nth-child(2) { left: 12%; animation-duration: 40s; animation-delay: 5s; width: 54px; height: 54px; }
-.crypto-coin:nth-child(3) { left: 20%; animation-duration: 36s; animation-delay: 2s; width: 72px; height: 72px; }
-.crypto-coin:nth-child(4) { left: 28%; animation-duration: 42s; animation-delay: 8s; width: 51px; height: 51px; }
-.crypto-coin:nth-child(5) { left: 36%; animation-duration: 38s; animation-delay: 3s; width: 63px; height: 63px; }
-.crypto-coin:nth-child(6) { left: 44%; animation-duration: 44s; animation-delay: 10s; width: 57px; height: 57px; }
-.crypto-coin:nth-child(7) { left: 52%; animation-duration: 35s; animation-delay: 1s; width: 69px; height: 69px; }
-.crypto-coin:nth-child(8) { left: 60%; animation-duration: 41s; animation-delay: 6s; width: 48px; height: 48px; }
-.crypto-coin:nth-child(9) { left: 68%; animation-duration: 37s; animation-delay: 4s; width: 66px; height: 66px; }
-.crypto-coin:nth-child(10) { left: 76%; animation-duration: 43s; animation-delay: 9s; width: 54px; height: 54px; }
-.crypto-coin:nth-child(11) { left: 84%; animation-duration: 39s; animation-delay: 7s; width: 60px; height: 60px; }
-.crypto-coin:nth-child(12) { left: 92%; animation-duration: 45s; animation-delay: 12s; width: 51px; height: 51px; }
+.crypto-coin:nth-child(1) { left: 4%; top: 8%; animation-duration: 26s; animation-delay: 0s; width: 66px; height: 66px; }
+.crypto-coin:nth-child(2) { left: 12%; top: 65%; animation-duration: 32s; animation-delay: 2s; width: 54px; height: 54px; }
+.crypto-coin:nth-child(3) { left: 20%; top: 35%; animation-duration: 28s; animation-delay: 5s; width: 72px; height: 72px; }
+.crypto-coin:nth-child(4) { left: 28%; top: 88%; animation-duration: 34s; animation-delay: 1s; width: 51px; height: 51px; }
+.crypto-coin:nth-child(5) { left: 36%; top: 18%; animation-duration: 30s; animation-delay: 7s; width: 63px; height: 63px; }
+.crypto-coin:nth-child(6) { left: 44%; top: 55%; animation-duration: 36s; animation-delay: 3s; width: 57px; height: 57px; }
+.crypto-coin:nth-child(7) { left: 52%; top: 78%; animation-duration: 27s; animation-delay: 6s; width: 69px; height: 69px; }
+.crypto-coin:nth-child(8) { left: 60%; top: 42%; animation-duration: 33s; animation-delay: 4s; width: 48px; height: 48px; }
+.crypto-coin:nth-child(9) { left: 68%; top: 12%; animation-duration: 29s; animation-delay: 8s; width: 66px; height: 66px; }
+.crypto-coin:nth-child(10) { left: 76%; top: 68%; animation-duration: 35s; animation-delay: 2.5s; width: 54px; height: 54px; }
+.crypto-coin:nth-child(11) { left: 84%; top: 28%; animation-duration: 31s; animation-delay: 5.5s; width: 60px; height: 60px; }
+.crypto-coin:nth-child(12) { left: 92%; top: 82%; animation-duration: 37s; animation-delay: 1.5s; width: 51px; height: 51px; }
