@@ -15,7 +15,7 @@ function applyLanguage(lang) {
     if (!translations[lang]) return;
     currentLang = lang;
     localStorage.setItem('vasgroup-lang', lang);
-    document.documentElement.lang = lang === 'fr' ? 'fr' : 'en';
+    document.documentElement.lang = lang;
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
