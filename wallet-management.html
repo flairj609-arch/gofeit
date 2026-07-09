@@ -800,6 +800,7 @@
             if (username) {
                 listenToUser(username, (data) => {
                     userAssets = data.assets || [];
+                    updateDepositButtons();
                     if (lastPriceData) updateTokenCards(lastPriceData);
                 });
             }
@@ -862,15 +863,31 @@
                 if (e.target === depositModal) closeDepositModal();
             });
 
-            // Attach deposit button handlers
-            document.querySelectorAll('#deposit-table tbody tr').forEach(row => {
-                const symbolImg = row.querySelector('img.token-logo');
-                const symbol = symbolImg ? symbolImg.alt : '';
-                const btn = row.querySelector('button');
-                if (btn && symbol) {
-                    btn.addEventListener('click', () => openDepositModal(symbol));
-                }
-            });
+            function updateDepositButtons() {
+                const symbols = userAssets.map(a => a.symbol);
+                document.querySelectorAll('#deposit-table tbody tr').forEach(row => {
+                    const symbolImg = row.querySelector('img.token-logo');
+                    const symbol = symbolImg ? symbolImg.alt : '';
+                    const btn = row.querySelector('button');
+                    if (!btn || !symbol) return;
+
+                    // Replace button to remove old listeners
+                    const newBtn = btn.cloneNode(true);
+                    btn.parentNode.replaceChild(newBtn, btn);
+
+                    if (symbols.includes(symbol)) {
+                        newBtn.className = 'px-4 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/40 text-xs text-white hover:bg-slate-700/60 cursor-pointer';
+                        newBtn.disabled = false;
+                        newBtn.addEventListener('click', () => openDepositModal(symbol));
+                    } else {
+                        newBtn.className = 'px-4 py-1.5 rounded-lg bg-slate-800/30 border border-slate-700/30 text-xs text-slate-600 cursor-not-allowed';
+                        newBtn.disabled = true;
+                        newBtn.textContent = 'Deposit';
+                    }
+                });
+            }
+
+            updateDepositButtons();
 
             const menuToggle = document.getElementById('menu-toggle');
             const sidebar = document.getElementById('sidebar');
