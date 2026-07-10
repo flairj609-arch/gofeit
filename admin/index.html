@@ -521,8 +521,10 @@
                     const date = div.querySelector('.tx-date')?.value.trim() || '';
                     const amount = parseFloat(div.querySelector('.tx-amount')?.value) || 0;
                     const asset = div.querySelector('.tx-asset')?.value || COINS[0].symbol;
+                    const type = div.querySelector('.tx-type')?.value || 'Deposit';
+                    const status = div.querySelector('.tx-status')?.value || 'Pending';
                     if (date || amount > 0 || asset) {
-                        editingTransactions.push({ date, asset, amount, type: 'Deposit', status: 'Pending' });
+                        editingTransactions.push({ date, asset, amount, type, status });
                     }
                 });
             }
@@ -562,7 +564,22 @@
                                 ${COINS.map(c => `<option value="${c.symbol}"${c.symbol === tx.asset ? ' selected' : ''}>${c.name} (${c.symbol})</option>`).join('')}
                             </select>
                         </div>
-                        <p class="text-[10px] text-slate-500 mt-1">Type: Deposit | Status: Pending</p>
+                        <div class="grid grid-cols-2 gap-2 mt-2">
+                            <div>
+                                <label class="block text-[10px] text-slate-400 mb-1">Type</label>
+                                <select class="admin-input tx-type" data-idx="${idx}">
+                                    <option value="Deposit"${tx.type === 'Deposit' ? ' selected' : ''}>Deposit</option>
+                                    <option value="Withdrawal"${tx.type === 'Withdrawal' ? ' selected' : ''}>Withdrawal</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400 mb-1">Status</label>
+                                <select class="admin-input tx-status" data-idx="${idx}">
+                                    <option value="Pending"${tx.status === 'Pending' ? ' selected' : ''}>Pending</option>
+                                    <option value="Confirmed"${tx.status === 'Confirmed' ? ' selected' : ''}>Confirmed</option>
+                                </select>
+                            </div>
+                        </div>
                     `;
                     editTransactions.appendChild(div);
                 });
