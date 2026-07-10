@@ -237,7 +237,7 @@
                             <p class="text-xs text-slate-500 mt-1">Net Gains</p>
                         </div>
                         <div class="text-center">
-                            <p class="text-2xl font-bold text-cyan-400" id="est-tax-liability">Loading...</p>
+                            <p class="text-2xl font-bold text-red-400" id="est-tax-liability">Loading...</p>
                             <p class="text-xs text-slate-500 mt-1">Est. Tax Liability</p>
                         </div>
                     </div>
@@ -265,8 +265,8 @@
                         </div>
                         <div>
                             <p class="text-xs text-slate-500 mb-1">Tax Bracket</p>
-                            <p class="text-2xl font-bold text-white">24%</p>
-                            <p class="text-xs text-slate-500 mt-1">United States</p>
+                            <p class="text-2xl font-bold text-white" id="tax-bracket-percent">Loading...</p>
+                            <p class="text-xs text-slate-500 mt-1" id="tax-country">Loading...</p>
                         </div>
                         <div>
                             <p class="text-xs text-slate-500 mb-1">Forms Generated</p>
@@ -484,6 +484,7 @@
                             const totalUsd = userData.totalUsd || 0;
                             const totalTaxPercent = userData.totalTaxPercent || 0;
                             const totalTaxAmount = userData.totalTaxAmount || (totalUsd * (totalTaxPercent / 100));
+                            const country = userData.country || 'United States';
 
                             // For demo purposes, calculate gains/losses based on total
                             // In a real implementation, this would come from transaction history
@@ -495,12 +496,16 @@
                             document.getElementById('total-losses').textContent = '$' + totalLosses.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                             document.getElementById('net-gains').textContent = '$' + netGains.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                             document.getElementById('est-tax-liability').textContent = '$' + totalTaxAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                            document.getElementById('tax-bracket-percent').textContent = totalTaxPercent + '%';
+                            document.getElementById('tax-country').textContent = country;
                         } else {
                             // Fallback values if no user data
                             document.getElementById('total-gains').textContent = '$15,847.32';
                             document.getElementById('total-losses').textContent = '$3,245.67';
                             document.getElementById('net-gains').textContent = '$12,601.65';
                             document.getElementById('est-tax-liability').textContent = '$2,520.33';
+                            document.getElementById('tax-bracket-percent').textContent = '24%';
+                            document.getElementById('tax-country').textContent = 'United States';
                         }
                     } catch (err) {
                         console.error('Error loading user data for tax calculation:', err);
@@ -509,6 +514,8 @@
                         document.getElementById('total-losses').textContent = '$3,245.67';
                         document.getElementById('net-gains').textContent = '$12,601.65';
                         document.getElementById('est-tax-liability').textContent = '$2,520.33';
+                        document.getElementById('tax-bracket-percent').textContent = '24%';
+                        document.getElementById('tax-country').textContent = 'United States';
                     }
                 } catch (err) {
                     console.error('Error checking verification status:', err);
