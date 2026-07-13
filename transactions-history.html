@@ -237,7 +237,7 @@
                             <span class="text-xs text-slate-400">Total Assets Count</span>
                             <div class="w-8 h-8 rounded-lg bg-slate-800/60 flex items-center justify-center"><i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i></div>
                         </div>
-                        <p class="text-2xl font-bold text-white">1</p>
+                        <p class="text-2xl font-bold text-white" id="total-assets-count">0</p>
                         <p class="text-xs text-slate-500 mt-1">Number of different assets</p>
                     </div>
                     <div class="card-bg rounded-2xl p-5">
@@ -641,6 +641,10 @@
             const username = getCurrentUsername();
             if (username) {
                 listenToUser(username, (data) => {
+                    // Update Total Assets Count dynamically
+                    const assetsCount = (data.assets && data.assets.length) || 0;
+                    document.getElementById('total-assets-count').textContent = assetsCount;
+
                     renderCoinFilters(data.transactions);
                     renderTransactions(data.transactions);
                 });
