@@ -272,7 +272,7 @@
                             <span class="text-xs text-slate-400">Total Assets Count</span>
                             <div class="w-8 h-8 rounded-lg bg-slate-800/60 flex items-center justify-center"><i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i></div>
                         </div>
-                        <p class="text-2xl font-bold text-white">1.00</p>
+                        <p class="text-2xl font-bold text-white" id="total-assets-count">0</p>
                         <p class="text-xs text-slate-500 mt-1">Number of different assets</p>
                     </div>
                 </div>
@@ -329,28 +329,20 @@
                             <h2 class="text-sm font-semibold text-white">Portfolio Distribution</h2>
                             <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-slate-500"></i>
                         </div>
-                        <p class="text-xs text-slate-500 mb-4">1 assets • $60,851.34 total</p>
+                        <p class="text-xs text-slate-500 mb-4" id="dist-summary">0 assets • $0.00 total</p>
                         <div class="flex items-center justify-center">
                             <div class="relative w-48 h-48">
-                                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                <svg id="dist-chart" class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                                     <path class="text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="5" />
-                                    <path class="text-cyan-400" stroke-dasharray="96.4, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="5" />
                                 </svg>
                                 <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="text-center">
-                                        <img src="images/crypto/bitcoin.webp" alt="BTC" class="w-8 h-8 mx-auto mb-1 rounded-full">
-                                        <p class="text-xs font-bold text-white">BTC</p>
-                                        <p class="text-[10px] text-slate-400">96.4%</p>
+                                    <div class="text-center" id="dist-center">
+                                        <p class="text-xs font-bold text-white">--</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-4 flex justify-center">
-                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/60 border border-slate-700/50">
-                                <img src="images/crypto/bitcoin.webp" alt="BTC" class="w-4 h-4 rounded-full">
-                                <span class="text-xs text-white font-medium">BTC</span>
-                                <span class="text-xs text-slate-400">96.4%</span>
-                            </div>
+                        <div class="mt-4 flex flex-wrap justify-center gap-2" id="dist-legend">
                         </div>
                     </div>
                     <div class="card-bg rounded-2xl p-5">
@@ -811,10 +803,80 @@
                 if (window.lucide) lucide.createIcons();
             }
 
+            const CHART_COLORS = ['#22d3ee', '#10b981', '#f59e0b', '#a78bfa', '#f43f5e', '#3b82f6', '#ec4899', '#14b8a6', '#f97316', '#8b5cf6', '#06b6d4', '#84cc16'];
+
+            function updatePortfolioDistribution(assets) {
+                if (!assets || assets.length === 0) {
+                    document.getElementById('total-assets-count').textContent = '0';
+                    document.getElementById('dist-summary').textContent = '0 assets • $0.00 total';
+                    document.getElementById('dist-center').innerHTML = '<p class="text-xs font-bold text-white">--</p>';
+                    document.getElementById('dist-legend').innerHTML = '';
+                    return;
+                }
+
+                // Calculate subtotals per asset
+                const assetData = assets.map(a => ({
+                    symbol: a.symbol,
+                    subtotal: (a.amount || 0) * (a.price || 0)
+                })).filter(a => a.subtotal > 0);
+
+                const totalValue = assetData.reduce((sum, a) => sum + a.subtotal, 0);
+
+                document.getElementById('total-assets-count').textContent = assetData.length;
+                document.getElementById('dist-summary').textContent = assetData.length + ' assets • $' + totalValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' total';
+
+                // Build pie chart SVG paths
+                const svg = document.getElementById('dist-chart');
+                svg.innerHTML = '<path class="text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="5" />';
+
+                let offset = 0;
+                assetData.forEach((asset, i) => {
+                    const pct = (asset.subtotal / totalValue) * 100;
+                    const color = CHART_COLORS[i % CHART_COLORS.length];
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', 'M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831');
+                    path.setAttribute('fill', 'none');
+                    path.setAttribute('stroke', color);
+                    path.setAttribute('stroke-width', '5');
+                    path.setAttribute('stroke-dasharray', pct.toFixed(1) + ', 100');
+                    path.setAttribute('stroke-dashoffset', (-offset).toFixed(1));
+                    svg.appendChild(path);
+                    offset += pct;
+                });
+
+                // Update center with top asset
+                const topAsset = assetData.reduce((a, b) => a.subtotal > b.subtotal ? a : b);
+                const topPct = ((topAsset.subtotal / totalValue) * 100).toFixed(1);
+                const topCoin = getCoinBySymbol(topAsset.symbol);
+                const topImg = topCoin ? getCoinImage(topCoin.id) : '';
+                document.getElementById('dist-center').innerHTML = `
+                    ${topImg ? `<img src="${topImg}" alt="${topAsset.symbol}" class="w-8 h-8 mx-auto mb-1 rounded-full">` : ''}
+                    <p class="text-xs font-bold text-white">${topAsset.symbol}</p>
+                    <p class="text-[10px] text-slate-400">${topPct}%</p>
+                `;
+
+                // Update legend
+                const legend = document.getElementById('dist-legend');
+                legend.innerHTML = assetData.map((asset, i) => {
+                    const pct = ((asset.subtotal / totalValue) * 100).toFixed(1);
+                    const coin = getCoinBySymbol(asset.symbol);
+                    const img = coin ? getCoinImage(coin.id) : '';
+                    const color = CHART_COLORS[i % CHART_COLORS.length];
+                    return `<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/60 border border-slate-700/50">
+                        ${img ? `<img src="${img}" alt="${asset.symbol}" class="w-4 h-4 rounded-full">` : `<span class="w-4 h-4 rounded-full" style="background:${color}"></span>`}
+                        <span class="text-xs text-white font-medium">${asset.symbol}</span>
+                        <span class="text-xs text-slate-400">${pct}%</span>
+                    </div>`;
+                }).join('');
+
+                if (window.lucide) lucide.createIcons();
+            }
+
             const username = getCurrentUsername();
             if (username) {
                 listenToUser(username, (data) => {
                     renderRecentTransactions(data.transactions);
+                    updatePortfolioDistribution(data.assets);
                 });
             }
 
