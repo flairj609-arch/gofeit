@@ -1,9 +1,16 @@
 let translations = {};
-let currentLang = localStorage.getItem('vasgroup-lang') || 'en';
+// Sync from dashboard language if vasgroup-lang not set directly
+const dashLang = localStorage.getItem('vas_language');
+const dashToCode = { English: 'en', Español: 'es', Français: 'fr', Deutsch: 'de' };
+let currentLang = localStorage.getItem('vasgroup-lang') || (dashLang && dashToCode[dashLang]) || 'en';
 
 async function loadTranslations() {
     try {
-        const response = await fetch('js/i18n.json');
+        // Determine the base path relative to the current page
+        const scriptEl = document.querySelector('script[src*="i18n.js"]');
+        const scriptSrc = scriptEl ? scriptEl.getAttribute('src') : '';
+        const basePath = scriptSrc.replace('i18n.js', 'i18n.json');
+        const response = await fetch(basePath);
         translations = await response.json();
         applyLanguage(currentLang);
     } catch (error) {
@@ -15,6 +22,9 @@ function applyLanguage(lang) {
     if (!translations[lang]) return;
     currentLang = lang;
     localStorage.setItem('vasgroup-lang', lang);
+    // Sync with dashboard language key
+    const langMap = { en: 'English', fr: 'Français', es: 'Español', de: 'Deutsch' };
+    if (langMap[lang]) localStorage.setItem('vas_language', langMap[lang]);
     document.documentElement.lang = lang;
 
     document.querySelectorAll('[data-i18n]').forEach(el => {

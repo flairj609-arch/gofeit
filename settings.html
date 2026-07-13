@@ -556,6 +556,8 @@
                 btn.addEventListener('click', () => {
                     const lang = btn.getAttribute('data-lang');
                     localStorage.setItem('vas_language', lang);
+                    const langCodeMap = { English: 'en', Español: 'es', Français: 'fr', Deutsch: 'de' };
+                    if (langCodeMap[lang]) localStorage.setItem('vasgroup-lang', langCodeMap[lang]);
                     document.getElementById('current-language').textContent = lang;
                     applyLanguage(lang);
                     document.querySelectorAll('.language-option').forEach(b => {
