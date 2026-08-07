@@ -2,35 +2,46 @@ import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     signOut,
-    onAuthStateChanged
+    onAuthStateChanged,
+    getAuth
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
     doc,
     setDoc,
     getDoc,
     collection,
     getDocs,
+    query,
+    where,
     updateDoc,
     deleteDoc,
     onSnapshot,
     arrayUnion
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { auth, db } from "./firebase-app.js";
+import { auth, db, firebaseConfig } from "./firebase-app.js?v=20260717-2";
 
 export function userEmail(username) {
     return username.toLowerCase().trim() + "@vas.local";
 }
 
 export async function createFirebaseAuthUser(username, password) {
-    const email = userEmail(username);
-    return await createUserWithEmailAndPassword(auth, email, password);
+    const secondaryApp = initializeApp(firebaseConfig, `client-creation-${Date.now()}`);
+    const secondaryAuth = getAuth(secondaryApp);
+
+    try {
+        return await createUserWithEmailAndPassword(secondaryAuth, userEmail(username), password);
+    } finally {
+        await deleteApp(secondaryApp);
+    }
 }
 
-export async function saveUserToFirestore(username, userData) {
+export async function saveUserToFirestore(username, userData, createdBy = null) {
     const ref = doc(db, "users", username.toLowerCase().trim());
     await setDoc(ref, {
         ...userData,
         username: username.toLowerCase().trim(),
+        createdBy: createdBy,
         updatedAt: new Date().toISOString()
     });
 }
@@ -43,15 +54,28 @@ export async function updateUserInFirestore(username, updates) {
     });
 }
 
+export async function deleteUserFromFirestore(username) {
+    const ref = doc(db, "users", username.toLowerCase().trim());
+    await deleteDoc(ref);
+}
+
 export async function getUserFromFirestore(username) {
     const ref = doc(db, "users", username.toLowerCase().trim());
     const snap = await getDoc(ref);
     return snap.exists() ? snap.data() : null;
 }
 
-export async function listUsersFromFirestore() {
-    const snap = await getDocs(collection(db, "users"));
-    return snap.docs.map(d => d.data());
+export async function listUsersFromFirestore(createdBy = null) {
+    const usersRef = collection(db, "users");
+    const source = createdBy ? query(usersRef, where("createdBy", "==", createdBy)) : usersRef;
+    const snap = await getDocs(source);
+    return snap.docs.map(d => {
+        const user = d.data();
+        return {
+            ...user,
+            createdAt: user.createdAt || d.createTime?.toDate().toISOString() || null
+        };
+    });
 }
 
 export async function signInUser(username, password) {
@@ -61,6 +85,13 @@ export async function signInUser(username, password) {
 
 export async function signInAdmin(email, password) {
     return await signInWithEmailAndPassword(auth, email, password);
+}
+
+export async function getCurrentUserIdToken() {
+    if (!auth.currentUser) {
+        throw new Error('Not signed in');
+    }
+    return await auth.currentUser.getIdToken();
 }
 
 export async function signOutUser() {
@@ -86,6 +117,16 @@ export async function addTransaction(username, transaction) {
     });
 }
 
+export async function recordWithdrawal(username, transaction, newAssets, totalUsd) {
+    const ref = doc(db, "users", username.toLowerCase().trim());
+    await updateDoc(ref, {
+        transactions: arrayUnion(transaction),
+        assets: newAssets,
+        totalUsd: totalUsd,
+        updatedAt: new Date().toISOString()
+    });
+}
+
 export async function saveVerification(username, verificationData) {
     const ref = doc(db, "verifications", username.toLowerCase().trim());
     await setDoc(ref, {
@@ -99,4 +140,12 @@ export async function getVerification(username) {
     const ref = doc(db, "verifications", username.toLowerCase().trim());
     const snap = await getDoc(ref);
     return snap.exists() ? snap.data() : null;
+}
+
+export async function markVerificationEmailSent(username) {
+    const ref = doc(db, "verifications", username.toLowerCase().trim());
+    await updateDoc(ref, {
+        emailSent: true,
+        emailSentAt: new Date().toISOString()
+    });
 }

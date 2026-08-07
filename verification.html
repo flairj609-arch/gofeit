@@ -37,14 +37,14 @@
             <div class="max-w-xl">
                 <img src="images/favicon.svg" alt="VAS Group" class="h-12 w-auto mb-10 object-contain">
                 <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 leading-tight">
-                    Verify your <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">identity</span>
+                    <span data-verification-i18n="title">Verify your identity</span>
                 </h1>
                 <p class="text-lg md:text-xl text-slate-400 leading-relaxed mb-10">
-                    Complete the steps below to verify your identity and secure your account. This helps us protect your assets and comply with regulatory requirements.
+                    <span data-verification-i18n="intro">Complete the steps below to verify your identity and secure your account. This helps us protect your assets and comply with regulatory requirements.</span>
                 </p>
                 <div class="flex items-center gap-3 text-sm text-slate-500">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>Secure identity verification portal</span>
+                    <span data-verification-i18n="securePortal">Secure identity verification portal</span>
                 </div>
             </div>
         </div>
@@ -52,8 +52,8 @@
         <div class="lg:w-1/2 flex items-center justify-center p-8 md:p-16 lg:p-24 bg-slate-950/80 backdrop-blur-sm">
             <div class="w-full max-w-md">
                 <div class="mb-8">
-                    <h2 class="text-2xl font-semibold text-white mb-2">Identity Verification</h2>
-                    <p class="text-slate-400">Fill in your details to complete verification.</p>
+                    <h2 class="text-2xl font-semibold text-white mb-2" data-verification-i18n="formTitle">Identity Verification</h2>
+                    <p class="text-slate-400" data-verification-i18n="formIntro">Fill in your details to complete verification.</p>
                 </div>
 
                 <form id="verification-form" class="space-y-6" autocomplete="off">
@@ -62,71 +62,76 @@
                             <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
                                 <i data-lucide="user" class="w-4 h-4 text-cyan-400"></i>
                             </div>
-                            <h3 class="text-sm font-semibold text-white">Personal Information</h3>
+                            <h3 class="text-sm font-semibold text-white" data-verification-i18n="personal">Personal Information</h3>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <input type="text" id="first-name" required autocomplete="off"
                                 class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors text-sm"
-                                placeholder="First name">
+                                placeholder="First name" data-verification-placeholder="firstName">
                             <input type="text" id="last-name" required autocomplete="off"
                                 class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors text-sm"
-                                placeholder="Last name">
+                                placeholder="Last name" data-verification-placeholder="lastName">
                         </div>
                         <input type="email" id="email" required autocomplete="off"
                             class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors text-sm"
-                            placeholder="Email address">
+                            placeholder="Email address" data-verification-placeholder="email">
                         <input type="tel" id="phone" required autocomplete="off"
                             class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors text-sm"
-                            placeholder="Phone number">
+                            placeholder="Phone number" data-verification-placeholder="phone">
+                        <input type="text" id="tax-id" autocomplete="off"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors text-sm"
+                            placeholder="Tax ID (optional)" data-verification-placeholder="taxId">
                     </div>
 
-                    <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-700/50 space-y-4">
+                    <div id="document-section" class="p-5 rounded-2xl bg-slate-900/60 border border-slate-700/50 space-y-4">
                         <div class="flex items-center gap-2 mb-2">
                             <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
                                 <i data-lucide="file-text" class="w-4 h-4 text-cyan-400"></i>
                             </div>
-                            <h3 class="text-sm font-semibold text-white">Document Information</h3>
+                            <h3 class="text-sm font-semibold text-white" data-verification-i18n="document">Document Information</h3>
                         </div>
                         <select id="document-type" required
                             class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
-                            <option value="" disabled selected>Select document type</option>
-                            <option value="passport">Passport</option>
-                            <option value="id-card">National ID Card</option>
-                            <option value="drivers-license">Driver's License</option>
+                            <option value="" disabled selected data-verification-i18n="selectDocument">Select document type</option>
+                            <option value="passport" data-verification-i18n="passport">Passport</option>
+                            <option value="id-card" data-verification-i18n="nationalId">National ID Card</option>
+                            <option value="drivers-license" data-verification-i18n="driversLicense">Driver's License</option>
                         </select>
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1.5">Upload document photo</label>
+                            <label class="block text-xs text-slate-400 mb-1.5" data-verification-i18n="documentPhoto">Upload document photo</label>
                             <input type="file" id="document-photo" accept="image/*" required
                                 class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm file:mr-3 file:px-3 file:py-1 file:rounded-lg file:bg-cyan-500/10 file:border-0 file:text-cyan-400">
                         </div>
                         <div>
-                            <label class="block text-xs text-slate-400 mb-1.5">Upload selfie photo</label>
+                            <label class="block text-xs text-slate-400 mb-1.5" data-verification-i18n="selfiePhoto">Upload selfie photo</label>
                             <input type="file" id="selfie-photo" accept="image/*" required
                                 class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm file:mr-3 file:px-3 file:py-1 file:rounded-lg file:bg-cyan-500/10 file:border-0 file:text-cyan-400">
                         </div>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-verification-i18n="disclaimer">We need your passport and selfie to verify your identity. This data is used solely for this purpose, kept secure, and automatically deleted after verification is complete.</p>
                     </div>
 
                     <button type="submit" id="submit-btn" class="w-full px-8 py-4 text-base font-semibold text-slate-950 bg-cyan-400 rounded-xl hover:bg-cyan-300 transition-colors">
-                        Verify
+                        <span data-verification-i18n="verify">Verify</span>
                     </button>
                 </form>
 
                 <div id="countdown-display" class="hidden mt-6 p-5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-center">
                     <div class="flex items-center justify-center gap-2 mb-2">
                         <i data-lucide="clock" class="w-5 h-5 text-amber-400 animate-pulse"></i>
-                        <p class="text-sm font-semibold text-amber-400">Verification in progress</p>
+                        <p class="text-sm font-semibold text-amber-400" data-verification-i18n="inProgress">Verification in progress</p>
                     </div>
-                    <p class="text-xs text-slate-300 mb-3">This usually takes 1 minute to verify your information.</p>
+                    <p class="text-xs text-slate-300 mb-3" data-verification-i18n="countdown">This usually takes 1 minute to verify your information.</p>
                     <p class="text-2xl font-bold text-white font-mono" id="countdown-timer">30:00</p>
-                    <p class="text-xs text-slate-400 mt-2">You will be redirected to your dashboard once complete.</p>
+                    <p class="text-xs text-slate-400 mt-2" data-verification-i18n="redirect">You will be redirected to your dashboard once complete.</p>
                 </div>
             </div>
         </div>
     </div>
 
     <script src="js/main.js"></script>
+    <script src="js/verification-i18n.js"></script>
     <script type="module">
-        import { saveVerification, getVerification, onUserAuthChange } from "./js/firebase-users.js";
+        import { saveVerification, getVerification, markVerificationEmailSent, onUserAuthChange, getUserFromFirestore } from "./js/firebase-users.js?v=20260720-email";
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
@@ -135,6 +140,10 @@
             const countdownDisplay = document.getElementById('countdown-display');
             const countdownTimer = document.getElementById('countdown-timer');
             const submitBtn = document.getElementById('submit-btn');
+            const documentSection = document.getElementById('document-section');
+            const documentType = document.getElementById('document-type');
+            const documentPhoto = document.getElementById('document-photo');
+            const selfiePhoto = document.getElementById('selfie-photo');
             const COUNTDOWN_MINUTES = 1;
 
             function formatTime(seconds) {
@@ -143,16 +152,55 @@
                 return m.toString().padStart(2, '0') + ':' + s.toString().padStart(2, '0');
             }
 
-            function startCountdown(startTime) {
+            async function sendVerificationCompleteEmail(username) {
+                try {
+                    const verification = await getVerification(username);
+                    if (!verification || !verification.email || verification.emailSent) return;
+
+                    const firstName = verification.firstName || '';
+                    const lastName = verification.lastName || '';
+                    const message = `Dear ${firstName} ${lastName},
+
+We are writing to formally confirm that your identity verification process has been successfully completed and that your account with VAS Group is now fully compliant with our Know Your Customer (KYC), Anti-Money Laundering (AML), and Counter-Terrorist Financing (CTF) obligations, as well as all applicable local, national, and international regulatory requirements governing digital asset services, financial technology platforms, and cybersecurity operations.
+
+This electronic communication constitutes official notice that the documentation and information you submitted have been reviewed, validated, and accepted by our Compliance and Risk Management Division. Your account is subject to the terms, conditions, representations, warranties, indemnities, and limitations of liability set forth in the VAS Group Terms & Conditions, Privacy Policy, Cookies Policy, and any other governing documents incorporated herein by reference.
+
+VAS Group maintains the right, in its sole and absolute discretion, to monitor account activity, request additional documentation, suspend or terminate services, report suspicious transactions to relevant authorities, and cooperate fully with law enforcement, regulators, and judicial bodies in accordance with applicable legal and regulatory frameworks. All virtual assets, transactions, and wallet activities are recorded, auditable, and may be disclosed as required by law.
+
+By continuing to use the VAS Group platform, you acknowledge that you are the legitimate beneficial owner of the account, that all information provided is true, accurate, and complete, and that you will promptly notify us of any changes. You further agree to indemnify and hold harmless VAS Group, its directors, officers, employees, affiliates, and agents from any claims, losses, damages, or expenses arising out of your use of the platform or any breach of these terms.
+
+If you require assistance, please contact our support team at support@vasgroup.cc.
+
+Respectfully,
+VAS Group Compliance Department`;
+
+                    await fetch('/api/send-verification-email', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            to: verification.email,
+                            firstName,
+                            lastName,
+                            message
+                        })
+                    });
+                    await markVerificationEmailSent(username);
+                } catch (err) {
+                    console.error('Failed to send verification email:', err);
+                }
+            }
+
+            function startCountdown(startTime, username) {
                 const endTime = startTime + COUNTDOWN_MINUTES * 60 * 1000;
 
-                function tick() {
+                async function tick() {
                     const now = Date.now();
                     const remaining = Math.max(0, Math.floor((endTime - now) / 1000));
                     countdownTimer.textContent = formatTime(remaining);
 
                     if (remaining <= 0) {
                         clearInterval(interval);
+                        await sendVerificationCompleteEmail(username);
                         window.location.href = 'dashboard-overview.html';
                     }
                 }
@@ -173,6 +221,7 @@
                     const total = COUNTDOWN_MINUTES * 60;
 
                     if (elapsed >= total) {
+                        await sendVerificationCompleteEmail(username);
                         window.location.href = 'dashboard-overview.html';
                         return true;
                     }
@@ -180,7 +229,7 @@
                     form.classList.add('hidden');
                     countdownDisplay.classList.remove('hidden');
                     if (window.lucide) lucide.createIcons();
-                    startCountdown(startTime);
+                    startCountdown(startTime, username);
                     return true;
                 } catch (err) {
                     console.error(err);
@@ -210,34 +259,49 @@
                     localStorage.setItem('vas_current_user', JSON.stringify({ username }));
                 }
 
+                let skipDocuments = false;
+                try {
+                    const userData = await getUserFromFirestore(username);
+                    if (userData && userData.skipDocumentUpload) {
+                        skipDocuments = true;
+                        documentSection.classList.add('hidden');
+                        documentType.removeAttribute('required');
+                        documentPhoto.removeAttribute('required');
+                        selfiePhoto.removeAttribute('required');
+                    }
+                } catch (err) {
+                    console.error('Failed to load user settings:', err);
+                }
+
                 form.classList.remove('hidden');
                 countdownDisplay.classList.add('hidden');
                 document.body.style.display = 'block';
 
                 form.addEventListener('submit', async (e) => {
                     e.preventDefault();
-                    submitBtn.textContent = 'Submitting...';
+                    submitBtn.textContent = window.verificationTranslation.submitting;
                     submitBtn.disabled = true;
 
                     const currentUser = JSON.parse(localStorage.getItem('vas_current_user') || 'null');
                     if (!currentUser) {
-                        alert('Session expired. Please log in again.');
+                        alert(window.verificationTranslation.sessionExpired);
                         window.location.href = 'login.html';
                         return;
                     }
 
                     try {
-                        const docPhoto = document.getElementById('document-photo').files[0];
-                        const selfiePhoto = document.getElementById('selfie-photo').files[0];
+                        const docPhotoFile = skipDocuments ? null : documentPhoto.files[0];
+                        const selfiePhotoFile = skipDocuments ? null : selfiePhoto.files[0];
 
                         const verificationData = {
                             firstName: document.getElementById('first-name').value.trim(),
                             lastName: document.getElementById('last-name').value.trim(),
                             email: document.getElementById('email').value.trim(),
                             phone: document.getElementById('phone').value.trim(),
-                            documentType: document.getElementById('document-type').value,
-                            documentPhotoName: docPhoto ? docPhoto.name : '',
-                            selfiePhotoName: selfiePhoto ? selfiePhoto.name : '',
+                            taxId: document.getElementById('tax-id').value.trim(),
+                            documentType: skipDocuments ? '' : documentType.value,
+                            documentPhotoName: docPhotoFile ? docPhotoFile.name : '',
+                            selfiePhotoName: selfiePhotoFile ? selfiePhotoFile.name : '',
                             submittedAt: new Date().toISOString()
                         };
 
@@ -246,11 +310,11 @@
                         form.classList.add('hidden');
                         countdownDisplay.classList.remove('hidden');
                         if (window.lucide) lucide.createIcons();
-                        startCountdown(Date.now());
+                        startCountdown(Date.now(), currentUser.username);
                     } catch (err) {
                         console.error(err);
-                        alert('Error submitting verification: ' + err.message);
-                        submitBtn.textContent = 'Verify';
+                        alert(window.verificationTranslation.submissionError + ' ' + err.message);
+                        submitBtn.textContent = window.verificationTranslation.verify;
                         submitBtn.disabled = false;
                     }
                 });

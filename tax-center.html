@@ -341,8 +341,8 @@
     </div>
 
         <script type="module">
-        import { initDashboardCommon } from "./js/dashboard-common.js";
-        import { getVerification, onUserAuthChange, getUserFromFirestore } from "./js/firebase-users.js";
+        import { initDashboardCommon } from "./js/dashboard-common.js?v=20260720-tax-data";
+        import { getVerification, onUserAuthChange } from "./js/firebase-users.js";
 
         const TICKER_COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -430,10 +430,35 @@
 
         function convertAndDisplay(currency) {
             const rate = EXCHANGE_RATES[currency] || 1;
-            document.querySelectorAll('[data-usd-value]').forEach(el => {
-                const usd = parseFloat(el.getAttribute('data-usd-value'));
+            document.querySelectorAll('[data-usd-value], [data-tax-usd]').forEach(el => {
+                const usd = parseFloat(el.getAttribute('data-usd-value') || el.getAttribute('data-tax-usd'));
                 if (!isNaN(usd)) el.textContent = formatCurrency(usd * rate, currency);
             });
+        }
+
+        function setTaxAmount(id, usdAmount) {
+            const element = document.getElementById(id);
+            if (!element) return;
+            element.setAttribute('data-tax-usd', usdAmount);
+            const currency = localStorage.getItem('vas_currency') || 'USD';
+            const rate = EXCHANGE_RATES[currency] || 1;
+            element.textContent = formatCurrency(usdAmount * rate, currency);
+        }
+
+        function renderTaxData(userData) {
+            const totalUsd = Number(userData.totalUsd) || 0;
+            const totalTaxPercent = Number(userData.totalTaxPercent) || 0;
+            const totalGains = totalUsd;
+            const totalLosses = 0;
+            const netGains = totalUsd * 0.70;
+            const totalTaxAmount = totalUsd * (totalTaxPercent / 100);
+
+            setTaxAmount('total-gains', totalGains);
+            setTaxAmount('total-losses', totalLosses);
+            setTaxAmount('net-gains', netGains);
+            setTaxAmount('est-tax-liability', totalTaxAmount);
+            document.getElementById('tax-bracket-percent').textContent = `${totalTaxPercent}%`;
+            document.getElementById('tax-country').textContent = userData.country || 'Not specified';
         }
 
         function applyLanguage(lang) {
@@ -477,46 +502,6 @@
                     // Verification complete or not required, show body
                     document.body.style.display = 'block';
 
-                    // Load user data for tax calculation
-                    try {
-                        const userData = await getUserFromFirestore(username);
-                        if (userData) {
-                            const totalUsd = userData.totalUsd || 0;
-                            const totalTaxPercent = userData.totalTaxPercent || 0;
-                            const totalTaxAmount = userData.totalTaxAmount || (totalUsd * (totalTaxPercent / 100));
-                            const country = userData.country || 'United States';
-
-                            // For demo purposes, calculate gains/losses based on total
-                            // In a real implementation, this would come from transaction history
-                            const totalGains = totalUsd * 0.85; // Assume 85% of total is gains
-                            const totalLosses = totalUsd * 0.15; // Assume 15% of total is losses
-                            const netGains = totalGains - totalLosses;
-
-                            document.getElementById('total-gains').textContent = '$' + totalGains.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                            document.getElementById('total-losses').textContent = '$' + totalLosses.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                            document.getElementById('net-gains').textContent = '$' + netGains.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                            document.getElementById('est-tax-liability').textContent = '$' + totalTaxAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                            document.getElementById('tax-bracket-percent').textContent = totalTaxPercent + '%';
-                            document.getElementById('tax-country').textContent = country;
-                        } else {
-                            // Fallback values if no user data
-                            document.getElementById('total-gains').textContent = '$15,847.32';
-                            document.getElementById('total-losses').textContent = '$3,245.67';
-                            document.getElementById('net-gains').textContent = '$12,601.65';
-                            document.getElementById('est-tax-liability').textContent = '$2,520.33';
-                            document.getElementById('tax-bracket-percent').textContent = '24%';
-                            document.getElementById('tax-country').textContent = 'United States';
-                        }
-                    } catch (err) {
-                        console.error('Error loading user data for tax calculation:', err);
-                        // Fallback values on error
-                        document.getElementById('total-gains').textContent = '$15,847.32';
-                        document.getElementById('total-losses').textContent = '$3,245.67';
-                        document.getElementById('net-gains').textContent = '$12,601.65';
-                        document.getElementById('est-tax-liability').textContent = '$2,520.33';
-                        document.getElementById('tax-bracket-percent').textContent = '24%';
-                        document.getElementById('tax-country').textContent = 'United States';
-                    }
                 } catch (err) {
                     console.error('Error checking verification status:', err);
                     // On error, show body anyway
@@ -593,6 +578,9 @@
                 currentLangBtn.innerHTML = '<span>' + savedLang + '</span><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>';
             }
 
+            document.addEventListener('vas:user-data', (event) => {
+                renderTaxData(event.detail);
+            });
             initDashboardCommon(convertAndDisplay, savedCurrency);
 
             const menuToggle = document.getElementById('menu-toggle');
@@ -608,5 +596,6 @@
             });
         });
     </script>
+    <script type="module" src="js/dashboard-tax-visibility.js?v=20260720-1"></script>
 </body>
 </html>

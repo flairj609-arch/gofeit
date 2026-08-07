@@ -1,3 +1,4 @@
+import "./dashboard-content-i18n.js";
 import { listenToUser, getVerification, signOutUser } from "./firebase-users.js";
 import { startPriceUpdates, subscribePrices, getPrice } from "./crypto-prices.js";
 
@@ -81,6 +82,7 @@ export function initDashboardCommon(convertFn, currency, onVerificationLoaded) {
 
     unsubscribeUser = listenToUser(username, (data) => {
         userDataCache = data;
+        document.dispatchEvent(new CustomEvent('vas:user-data', { detail: data }));
 
         if (securityNotice && data.alert) {
             securityNotice.textContent = data.alert;
@@ -106,9 +108,7 @@ export function initDashboardCommon(convertFn, currency, onVerificationLoaded) {
         if (onVerificationLoaded) onVerificationLoaded(verification);
     }).catch(console.error);
 
-    // Sign out link
-    const signOutLink = document.querySelector('a[href="login.html"]');
-    if (signOutLink) {
+    document.querySelectorAll('a[href="login.html"]').forEach(signOutLink => {
         signOutLink.addEventListener('click', async (e) => {
             e.preventDefault();
             try {
@@ -117,7 +117,7 @@ export function initDashboardCommon(convertFn, currency, onVerificationLoaded) {
                 console.error(err);
             }
             localStorage.removeItem('vas_current_user');
-            window.location.href = 'login.html';
+            window.location.replace('login.html');
         });
-    }
+    });
 }

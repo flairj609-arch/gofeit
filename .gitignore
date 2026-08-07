@@ -1,0 +1,19 @@
+# Environment & secrets
+server/.env
+server/firebase-service-account.json
+js/firebase-config.js
+admin/admin-config.js
+
+# Dependencies
+server/node_modules/
+
+# OS / Editor
+.DS_Store
+*.pyc
+__pycache__/
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

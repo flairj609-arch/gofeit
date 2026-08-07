@@ -293,12 +293,12 @@
                         </div>
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
-                                <span class="text-sm text-emerald-400">+0.00%</span>
+                                <i id="portfolio-pnl-icon" data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+                                <span id="portfolio-pnl-percent" class="text-sm text-emerald-400">+0.00%</span>
                                 <span class="text-xs text-slate-500">24h</span>
                             </div>
                             <div class="text-right">
-                                <p class="text-sm text-emerald-400">+$0.00</p>
+                                <p id="portfolio-pnl-amount" class="text-sm text-emerald-400">+$0.00</p>
                                 <p id="pnl-label" class="text-xs text-slate-500">P&L Today (USD)</p>
                             </div>
                         </div>
@@ -551,7 +551,7 @@
     </div>
 
         <script type="module">
-        import { initDashboardCommon, getCurrentUserData, updatePortfolioValueLabels } from "./js/dashboard-common.js";
+        import { initDashboardCommon, getCurrentUserData, updatePortfolioValueLabels } from "./js/dashboard-common.js?v=20260720-logout";
         import { listenToUser, getVerification, onUserAuthChange } from "./js/firebase-users.js";
         import { getCoinImage, getCoinBySymbol, subscribeImages } from "./js/crypto-prices.js";
 
@@ -618,12 +618,70 @@
             ticker.innerHTML = html + html;
         }
 
+        let lastTickerData = TICKER_FALLBACK;
+        let portfolioPnlUsd = 0;
+
+        function renderPortfolioPnl() {
+            const percentEl = document.getElementById('portfolio-pnl-percent');
+            const amountEl = document.getElementById('portfolio-pnl-amount');
+            const iconEl = document.getElementById('portfolio-pnl-icon');
+            if (!percentEl || !amountEl || !iconEl) return;
+
+            const account = getCurrentUserData();
+            const assets = account?.assets || [];
+            const currentTotal = assets.reduce((total, asset) => {
+                const coin = getCoinBySymbol(asset.symbol);
+                const market = lastTickerData[coin?.id] || {};
+                return total + (Number(asset.amount) || 0) * (Number(market.usd) || Number(asset.price) || 0);
+            }, 0);
+            const priorTotal = currentTotal - portfolioPnlUsd;
+            const percentage = priorTotal ? (portfolioPnlUsd / priorTotal) * 100 : 0;
+            const positive = portfolioPnlUsd >= 0;
+            const color = positive ? 'text-emerald-400' : 'text-red-400';
+            const sign = positive ? '+' : '-';
+            const currency = localStorage.getItem('vas_currency') || 'USD';
+            const rate = EXCHANGE_RATES[currency] || 1;
+
+            percentEl.textContent = `${positive ? '+' : ''}${percentage.toFixed(2)}%`;
+            amountEl.textContent = `${sign}${formatCurrency(Math.abs(portfolioPnlUsd) * rate, currency)}`;
+            percentEl.className = `text-sm ${color}`;
+            amountEl.className = `text-sm ${color}`;
+            iconEl.outerHTML = `<i id="portfolio-pnl-icon" data-lucide="${positive ? 'trending-up' : 'trending-down'}" class="w-4 h-4 ${color}"></i>`;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function updatePortfolioPnl(data) {
+            const account = getCurrentUserData();
+            const assets = account?.assets || [];
+            portfolioPnlUsd = assets.reduce((total, asset) => {
+                const coin = getCoinBySymbol(asset.symbol);
+                const market = data[coin?.id] || {};
+                const currentPrice = Number(market.usd) || Number(asset.price) || 0;
+                const change = Number(market.usd_24h_change) || 0;
+                const previousPrice = currentPrice / (1 + (change / 100));
+                const assetPnl = (Number(asset.amount) || 0) * (currentPrice - previousPrice);
+                return total + Math.max(assetPnl, 0);
+            }, 0);
+            renderPortfolioPnl();
+        }
+
         function loadTickerPrices() {
             const ids = TICKER_COINS.map(c => c.id).join(',');
             fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`)
-                .then(res => res.json())
-                .then(data => buildTicker(data))
-                .catch(() => buildTicker(TICKER_FALLBACK));
+                .then(res => {
+                    if (!res.ok) throw new Error('Price request failed');
+                    return res.json();
+                })
+                .then(data => {
+                    lastTickerData = data;
+                    buildTicker(data);
+                    updatePortfolioPnl(data);
+                })
+                .catch(() => {
+                    lastTickerData = TICKER_FALLBACK;
+                    buildTicker(TICKER_FALLBACK);
+                    updatePortfolioPnl(TICKER_FALLBACK);
+                });
         }
 
         function setupDropdown(toggleId, menuId) {
@@ -696,7 +754,7 @@
             });
 
             loadTickerPrices();
-            setInterval(loadTickerPrices, 20 * 60 * 1000);
+            setInterval(loadTickerPrices, 30 * 60 * 1000);
 
             setupDropdown('currency-toggle', 'currency-menu');
             setupDropdown('language-toggle', 'language-menu');
@@ -716,6 +774,7 @@
                     localStorage.setItem('vas_currency', cur);
                     document.getElementById('current-currency').textContent = cur;
                     convertAndDisplay(cur);
+                    renderPortfolioPnl();
                     document.querySelectorAll('.currency-option').forEach(b => {
                         const c = b.getAttribute('data-currency');
                         b.classList.remove('text-white'); b.classList.add('text-slate-400');
@@ -879,6 +938,7 @@
                 listenToUser(username, (data) => {
                     renderRecentTransactions(data.transactions);
                     updatePortfolioDistribution(data.assets);
+                    updatePortfolioPnl(lastTickerData);
                 });
             }
 
@@ -982,5 +1042,6 @@
             </div>
         </div>
     </div>
+    <script type="module" src="js/dashboard-tax-visibility.js?v=20260720-1"></script>
 </body>
 </html>

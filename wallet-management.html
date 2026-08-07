@@ -241,12 +241,12 @@
                     </div>
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
-                            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
-                            <span class="text-sm text-emerald-400">+0.00%</span>
+                            <i id="portfolio-pnl-icon" data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+                            <span id="portfolio-pnl-percent" class="text-sm text-emerald-400">+0.00%</span>
                             <span class="text-xs text-slate-500">24h</span>
                         </div>
                         <div class="text-right">
-                            <p class="text-sm text-emerald-400">+$0.00</p>
+                            <p id="portfolio-pnl-amount" class="text-sm text-emerald-400">+$0.00</p>
                             <p id="pnl-label" class="text-xs text-slate-500">P&L Today (USD)</p>
                         </div>
                     </div>
@@ -506,7 +506,7 @@
 
         <script type="module">
         import { initDashboardCommon, updatePortfolioValueLabels } from "./js/dashboard-common.js";
-        import { listenToUser, getVerification, onUserAuthChange, addTransaction } from "./js/firebase-users.js";
+        import { listenToUser, getVerification, onUserAuthChange, recordWithdrawal } from "./js/firebase-users.js";
 
         const TICKER_COINS = [
             { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
@@ -572,19 +572,65 @@
             ticker.innerHTML = html + html;
         }
 
+        let portfolioPnlUsd = 0;
+
+        function renderPortfolioPnl() {
+            const percentEl = document.getElementById('portfolio-pnl-percent');
+            const amountEl = document.getElementById('portfolio-pnl-amount');
+            const iconEl = document.getElementById('portfolio-pnl-icon');
+            if (!percentEl || !amountEl || !iconEl) return;
+
+            const currentTotal = userAssets.reduce((total, asset) => {
+                const coin = getCoinBySymbol(asset.symbol);
+                const market = lastPriceData?.[coin?.id] || {};
+                return total + (Number(asset.amount) || 0) * (Number(market.usd) || Number(asset.price) || 0);
+            }, 0);
+            const priorTotal = currentTotal - portfolioPnlUsd;
+            const percentage = priorTotal ? (portfolioPnlUsd / priorTotal) * 100 : 0;
+            const positive = portfolioPnlUsd >= 0;
+            const color = positive ? 'text-emerald-400' : 'text-red-400';
+            const currency = savedCurrency || 'USD';
+            const rate = EXCHANGE_RATES[currency] || 1;
+
+            percentEl.textContent = `${positive ? '+' : ''}${percentage.toFixed(2)}%`;
+            amountEl.textContent = `${positive ? '+' : '-'}${formatCurrency(Math.abs(portfolioPnlUsd) * rate, currency)}`;
+            percentEl.className = `text-sm ${color}`;
+            amountEl.className = `text-sm ${color}`;
+            iconEl.outerHTML = `<i id="portfolio-pnl-icon" data-lucide="${positive ? 'trending-up' : 'trending-down'}" class="w-4 h-4 ${color}"></i>`;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function updatePortfolioPnl(data) {
+            portfolioPnlUsd = userAssets.reduce((total, asset) => {
+                const coin = getCoinBySymbol(asset.symbol);
+                const market = data[coin?.id] || {};
+                const currentPrice = Number(market.usd) || Number(asset.price) || 0;
+                const change = Number(market.usd_24h_change) || 0;
+                const previousPrice = currentPrice / (1 + (change / 100));
+                const assetPnl = (Number(asset.amount) || 0) * (currentPrice - previousPrice);
+                return total + Math.max(assetPnl, 0);
+            }, 0);
+            renderPortfolioPnl();
+        }
+
         function loadTickerPrices() {
             const ids = TICKER_COINS.map(c => c.id).join(',');
             fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`)
-                .then(res => res.json())
+                .then(res => {
+                    if (!res.ok) throw new Error('Price request failed');
+                    return res.json();
+                })
                 .then(data => {
                     lastPriceData = data;
                     buildTicker(data);
                     updateTokenCards(data);
+                    updatePortfolioPnl(data);
                 })
                 .catch(() => {
                     lastPriceData = TICKER_FALLBACK;
                     buildTicker(TICKER_FALLBACK);
                     updateTokenCards(TICKER_FALLBACK);
+                    updatePortfolioPnl(TICKER_FALLBACK);
                 });
         }
 
@@ -632,6 +678,10 @@
 
         function getCoinLogoUrl(symbol) {
             return `https://assets.coincap.io/assets/icons/${symbol.toLowerCase()}@2x.png`;
+        }
+
+        function getCoinBySymbol(symbol) {
+            return TICKER_COINS.find(c => c.symbol === symbol) || null;
         }
 
         function updateTokenCardLogos() {
@@ -719,7 +769,7 @@
             if (window.lucide) lucide.createIcons();
 
             loadTickerPrices();
-            setInterval(loadTickerPrices, 20 * 60 * 1000);
+            setInterval(loadTickerPrices, 30 * 60 * 1000);
 
             setupDropdown('currency-toggle', 'currency-menu');
             setupDropdown('language-toggle', 'language-menu');
@@ -740,6 +790,7 @@
                     localStorage.setItem('vas_currency', cur);
                     document.getElementById('current-currency').textContent = cur;
                     convertAndDisplay(cur);
+                    renderPortfolioPnl();
                     document.querySelectorAll('.currency-option').forEach(b => {
                         const c = b.getAttribute('data-currency');
                         b.classList.remove('text-white'); b.classList.add('text-slate-400');
@@ -833,7 +884,10 @@
                     userAssets = data.assets || [];
                     renderDepositTable();
                     renderWithdrawalTable();
-                    if (lastPriceData) updateTokenCards(lastPriceData);
+                    if (lastPriceData) {
+                        updateTokenCards(lastPriceData);
+                        updatePortfolioPnl(lastPriceData);
+                    }
                 });
             }
 
@@ -1096,18 +1150,33 @@
                 }
 
                 try {
+                    const coin = getCoinBySymbol(currentWithdrawalSymbol);
+                    const coinId = coin ? coin.id : currentWithdrawalSymbol.toLowerCase();
+                    const fallback = TICKER_FALLBACK[coinId] || {};
+                    const currentPrice = lastPriceData && lastPriceData[coinId] ? lastPriceData[coinId].usd : fallback.usd;
+                    const userAsset = userAssets.find(a => a.symbol === currentWithdrawalSymbol);
+                    const price = (userAsset && userAsset.price) || currentPrice || 0;
+
+                    const newAssets = userAssets.map(a => {
+                        if (a.symbol !== currentWithdrawalSymbol) return a;
+                        return { ...a, amount: (a.amount || 0) - amount, price };
+                    }).filter(a => (a.amount || 0) > 0);
+
+                    const totalUsd = newAssets.reduce((sum, a) => sum + (a.amount || 0) * (a.price || 0), 0);
+
                     const transaction = {
                         type: 'Withdrawal',
                         asset: currentWithdrawalSymbol,
                         amount: amount,
                         address: address,
+                        price: price,
                         status: 'Pending',
                         date: new Date().toISOString(),
                         timestamp: Date.now()
                     };
-                    await addTransaction(username, transaction);
+                    await recordWithdrawal(username, transaction, newAssets, totalUsd);
                     withdrawalError.classList.add('hidden');
-                    withdrawalSuccess.textContent = 'Withdrawal request submitted.';
+                    withdrawalSuccess.textContent = 'Withdrawal successful';
                     withdrawalSuccess.classList.remove('hidden');
                     withdrawalAddress.value = '';
                     withdrawalAmount.value = '';
@@ -1115,7 +1184,9 @@
                     setTimeout(closeWithdrawalModal, 2000);
                 } catch (err) {
                     console.error('Error submitting withdrawal:', err);
-                    withdrawalError.textContent = 'Failed to submit withdrawal. Please try again.';
+                    const code = err && err.code ? `[${err.code}] ` : '';
+                    const msg = err && err.message ? err.message : 'Failed to submit withdrawal. Please try again.';
+                    withdrawalError.textContent = code + msg;
                     withdrawalError.classList.remove('hidden');
                 }
             });
@@ -1135,5 +1206,6 @@
             });
         });
     </script>
+    <script type="module" src="js/dashboard-tax-visibility.js?v=20260720-1"></script>
 </body>
 </html>
