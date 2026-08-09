@@ -22,14 +22,10 @@ const app = express();
 app.use(express.json({ limit: '1mb' }));
 
 const ALLOWED_ORIGINS = [
-    'https://vasgroup.cc',
-    'https://www.vasgroup.cc',
-    'http://vasgroup.cc',
-    'http://www.vasgroup.cc',
-    'https://vasgroup.world',
-    'https://www.vasgroup.world',
-    'http://vasgroup.world',
-    'http://www.vasgroup.world',
+    'https://vas-group.it.com',
+    'https://www.vas-group.it.com',
+    'http://vas-group.it.com',
+    'http://www.vas-group.it.com',
     'http://localhost',
     'http://127.0.0.1'
 ];
@@ -137,7 +133,7 @@ app.post('/api/send-verification-email', async (req, res) => {
         const safeHtml = message.replace(/</g, '&lt;').replace(/\n/g, '<br>');
 
         await transporter.sendMail({
-            from: process.env.SMTP_FROM || 'support@vasgroup.world',
+            from: process.env.SMTP_FROM || 'noreply@vas-group.it.com',
             to: to.trim(),
             subject: 'Identity Verification Complete - VAS Group',
             text: message,
