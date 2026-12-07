@@ -6,6 +6,7 @@ admin/admin-config.js
 
 # Dependencies
 server/node_modules/
+server/package-lock.json
 
 # OS / Editor
 .DS_Store

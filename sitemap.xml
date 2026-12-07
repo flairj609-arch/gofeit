@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/about</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/careers</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/careers/senior-product-engineer</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/careers/product-designer</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/careers/ai-agents-engineer</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/careers/customer-success-manager</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/careers/content-marketer</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/careers/site-reliability-engineer</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/compare</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/contact</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/crm</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/customers</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/demo</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/erp</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/features</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/finance</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/index</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/marketing</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/monitor</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/people</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/pricing</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/privacy-policy</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/resources</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/terms-and-conditions</loc><changefreq>weekly</changefreq></url>
+</urlset>
