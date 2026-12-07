@@ -165,6 +165,17 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // ---------- FormSubmit AJAX forms (class="js-formsubmit") ----------
+    // ?role=... prefill (job application links) — static-host safe
+    const urlRole = new URLSearchParams(location.search).get('role');
+    if (urlRole) {
+        document.querySelectorAll('form.js-formsubmit').forEach(form => {
+            if (!form.querySelector('input[name="role"]')) {
+                const input = document.createElement('input');
+                input.type = 'hidden'; input.name = 'role'; input.value = urlRole;
+                form.appendChild(input);
+            }
+        });
+    }
     document.querySelectorAll('form.js-formsubmit').forEach(form => {
         form.addEventListener('submit', async e => {
             e.preventDefault();

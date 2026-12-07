@@ -90,6 +90,7 @@ $slug = $_GET['slug'] ?? '';
 $a = $articles[$slug] ?? null;
 if (!$a) { header('Location: resources'); exit; }
 
+$base = '/';
 $page = '';
 $title = $a['title'] . ' | Gofeit';
 $desc = $a['title'];

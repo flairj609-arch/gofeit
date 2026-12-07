@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gofeit CRM | Sales, service, and AI agents that pull their weight</title>
+    <meta name="description" content="Gofeit CRM joins pipelines, omnichannel service, and AI agents on one customer record your whole company shares.">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Gofeit CRM | Sales, service, and AI agents that pull their weight">
+    <meta property="og:description" content="Gofeit CRM joins pipelines, omnichannel service, and AI agents on one customer record your whole company shares.">
+    <meta property="og:image" content="images/blog/cover-platform.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0ea5e9">
+    <script src="js/vendor/tailwind.js"></script>
+    <script src="js/vendor/lucide.js"></script>
+    <script src="js/vendor/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-white text-slate-800 antialiased">
+<div id="preloader">
+    <div class="pre-inner">
+        <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-violet-500 grid place-items-center text-white shadow-xl shadow-violet-300"><i data-lucide="layers" class="w-6 h-6"></i></span>
+        <span class="pre-word">Gofeit</span>
+        <div class="pre-bar"><div class="pre-fill"></div></div>
+    </div>
+</div>
+<header id="siteHeader" class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200/70 transition-transform duration-300">
+    <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="index" class="flex items-center gap-2 font-extrabold text-xl text-slate-900">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-violet-500 grid place-items-center text-white"><i data-lucide="layers" class="w-5 h-5"></i></span>
+            Gofeit
+        </a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+            <div class="relative group">
+                <a href="features" class="nav-link transition inline-flex items-center gap-1 active">Platform <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></a>
+                <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0">
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-200 p-3 w-64 grid gap-1">
+                                                <a href="crm" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition">
+                            <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 grid place-items-center"><i data-lucide="users" class="w-4 h-4"></i></span>
+                            <span class="font-bold text-slate-700 text-sm">Gofeit CRM</span>
+                        </a>
+                                                <a href="marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition">
+                            <span class="w-8 h-8 rounded-lg bg-violet-100 text-violet-600 grid place-items-center"><i data-lucide="megaphone" class="w-4 h-4"></i></span>
+                            <span class="font-bold text-slate-700 text-sm">Gofeit Marketing</span>
+                        </a>
+                                                <a href="finance" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 grid place-items-center"><i data-lucide="wallet" class="w-4 h-4"></i></span>
+                            <span class="font-bold text-slate-700 text-sm">Gofeit Finance</span>
+                        </a>
+                                                <a href="people" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 grid place-items-center"><i data-lucide="briefcase" class="w-4 h-4"></i></span>
+                            <span class="font-bold text-slate-700 text-sm">Gofeit People</span>
+                        </a>
+                                                <a href="erp" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition">
+                            <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 grid place-items-center"><i data-lucide="boxes" class="w-4 h-4"></i></span>
+                            <span class="font-bold text-slate-700 text-sm">Gofeit ERP</span>
+                        </a>
+                                                <a href="monitor" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 grid place-items-center"><i data-lucide="activity" class="w-4 h-4"></i></span>
+                            <span class="font-bold text-slate-700 text-sm">Gofeit Monitor</span>
+                        </a>
+                                                <a href="compare" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition border-t border-slate-100 mt-1 pt-3">
+                            <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 grid place-items-center"><i data-lucide="scale" class="w-4 h-4"></i></span>
+                            <span class="font-bold text-slate-700 text-sm">Gofeit vs the rest</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <a href="pricing" class="nav-link transition ">Pricing</a>
+            <a href="customers" class="nav-link transition">Customers</a>
+            <a href="resources" class="nav-link transition">Resources</a>
+            <a href="about" class="nav-link transition ">About</a>
+            <a href="contact" class="nav-link transition ">Contact</a>
+        </div>
+        <div class="hidden md:flex items-center gap-3">
+            <a href="demo" class="text-sm font-bold text-violet-600 hover:text-violet-700 transition inline-flex items-center gap-1.5"><i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>Live demo</a>
+            <a href="contact" class="btn-primary text-sm">Get a demo</a>
+        </div>
+        <button id="menuBtn" class="md:hidden p-2 text-slate-700"><i data-lucide="menu" class="w-6 h-6"></i></button>
+    </nav>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-6 py-4 space-y-3 text-sm font-semibold text-slate-700">
+        <a href="features" class="block py-1">Platform</a>
+        <a href="crm" class="block py-1 pl-4 text-slate-500">Gofeit CRM</a>
+        <a href="marketing" class="block py-1 pl-4 text-slate-500">Gofeit Marketing</a>
+        <a href="finance" class="block py-1 pl-4 text-slate-500">Gofeit Finance</a>
+        <a href="people" class="block py-1 pl-4 text-slate-500">Gofeit People</a>
+        <a href="erp" class="block py-1 pl-4 text-slate-500">Gofeit ERP</a>
+        <a href="monitor" class="block py-1 pl-4 text-slate-500">Gofeit Monitor</a>
+        <a href="demo" class="block py-1 text-violet-600">Live demo</a>
+        <a href="pricing" class="block py-1">Pricing</a>
+        <a href="customers" class="block py-1">Customers</a>
+        <a href="resources" class="block py-1">Resources</a>
+        <a href="about" class="block py-1">About</a>
+        <a href="contact" class="block py-1">Contact</a>
+    </div>
+</header>
+<main class="pt-16">
+<!-- HERO -->
+<section class="hero-glow">
+    <div class="blob w-80 h-80 bg-sky-300 -top-10 -right-16"></div>
+    <div class="max-w-7xl mx-auto px-6 pt-20 pb-16 grid lg:grid-cols-2 gap-14 items-center relative">
+        <div>
+            <span class="section-eyebrow reveal"><i data-lucide="users" class="w-3.5 h-3.5"></i> Gofeit CRM</span>
+            <h1 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.08] reveal">Every customer. One record. Zero guesswork.</h1>
+            <p class="mt-5 text-lg text-slate-500 leading-relaxed reveal reveal-delay-1">Pipelines, service, and AI agents living on the same customer record. When support picks up the phone, they see what sales promised. When sales follows up, they see the ticket from this morning.</p>
+            <div class="mt-8 flex flex-wrap gap-4 reveal reveal-delay-2">
+                <a href="contact" class="btn-primary">Start free trial <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                <a href="pricing" class="btn-ghost">See pricing</a>
+            </div>
+            <p class="mt-5 text-xs font-semibold text-slate-400 reveal reveal-delay-3">Free 14 day trial · part of the Gofeit suite · works alone or with every other app</p>
+        </div>
+        <div class="reveal reveal-delay-1">
+            <div class="app-window tilt">
+                <div class="app-window-bar"><span class="app-dot bg-rose-400"></span><span class="app-dot bg-amber-400"></span><span class="app-dot bg-emerald-400"></span><span class="ml-3 text-xs font-semibold text-slate-400">crm.gofeit.com</span></div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <p class="font-bold text-slate-800 text-sm">Pipeline this quarter</p>
+                        <span class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full uppercase tracking-wide">Live</span>
+                    </div>
+                    <p class="mt-2 text-4xl font-extrabold text-slate-900">$1.2M</p>
+                    <p class="text-xs font-semibold text-sky-600">126 open deals</p>
+                    <div class="flex items-end gap-1.5 h-24 mt-6">
+                        <div class="bar w-full" style="height:42%"></div><div class="bar w-full" style="height:68%"></div><div class="bar w-full" style="height:50%"></div><div class="bar w-full" style="height:84%"></div><div class="bar w-full" style="height:58%"></div><div class="bar w-full" style="height:92%"></div><div class="bar w-full" style="height:66%"></div><div class="bar w-full" style="height:78%"></div><div class="bar w-full" style="height:88%"></div><div class="bar w-full" style="height:72%"></div>                    </div>
+                    <div class="mt-5 space-y-2 text-xs">
+                                                <div class="flex items-center gap-2 rounded-lg border border-slate-100 px-3 py-2"><i data-lucide="bot" class="w-4 h-4 text-violet-500 shrink-0"></i><span class="font-semibold text-slate-700">AI agent qualified 8 new leads overnight</span><span class="ml-auto font-bold text-violet-600 bg-violet-50 px-2 py-0.5 rounded text-[10px]">AI</span></div>
+                                                <div class="flex items-center gap-2 rounded-lg border border-slate-100 px-3 py-2"><i data-lucide="phone" class="w-4 h-4 text-sky-500 shrink-0"></i><span class="font-semibold text-slate-700">Acme Corp moved to Proposal</span><span class="ml-auto font-bold text-sky-600 bg-sky-50 px-2 py-0.5 rounded text-[10px]">$48k</span></div>
+                                                <div class="flex items-center gap-2 rounded-lg border border-slate-100 px-3 py-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i><span class="font-semibold text-slate-700">Renewal signed: Shopify</span><span class="ml-auto font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded text-[10px]">Won</span></div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PERKS -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto reveal">
+        <p class="section-eyebrow">What you get</p>
+        <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900">Built for teams that hate updating CRMs</h2>
+    </div>
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card reveal reveal-delay-0">
+            <span class="icon-chip bg-sky-500"><i data-lucide="kanban" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-extrabold text-lg text-slate-900">Pipelines without the busywork</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">Drag deals between stages, automate the follow ups, and let the CRM update fields from emails and calls on its own.</p>
+        </div>
+                <div class="card reveal reveal-delay-1">
+            <span class="icon-chip bg-sky-500"><i data-lucide="bot" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-extrabold text-lg text-slate-900">AI agents that earn their keep</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">Lead scoring, enrichment, and drafted replies. They do the admin, you approve the output.</p>
+        </div>
+                <div class="card reveal reveal-delay-2">
+            <span class="icon-chip bg-sky-500"><i data-lucide="inbox" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-extrabold text-lg text-slate-900">One inbox for every channel</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">Email, chat, WhatsApp, and social mentions in a single queue, already attached to the right customer.</p>
+        </div>
+                <div class="card reveal reveal-delay-0">
+            <span class="icon-chip bg-sky-500"><i data-lucide="phone-call" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-extrabold text-lg text-slate-900">Service that sees the full story</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">Tickets, orders, invoices, and deal history on one screen. Support stops asking customers to repeat themselves.</p>
+        </div>
+                <div class="card reveal reveal-delay-1">
+            <span class="icon-chip bg-sky-500"><i data-lucide="line-chart" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-extrabold text-lg text-slate-900">Forecasts people trust</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">Weighted by real activity, not rep optimism. See the gap between pipeline and target before it bites.</p>
+        </div>
+                <div class="card reveal reveal-delay-2">
+            <span class="icon-chip bg-sky-500"><i data-lucide="workflow" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-extrabold text-lg text-slate-900">Automations anyone can build</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">If this then that, in plain language. Route leads, nudge stale deals, alert on churn signals.</p>
+        </div>
+            </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="bg-slate-50 border-y border-slate-100 py-20">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center reveal"><p class="section-eyebrow">How it feels</p><h2 class="mt-4 text-3xl font-extrabold text-slate-900">Up and running in an afternoon</h2></div>
+        <div class="mt-12 grid md:grid-cols-3 gap-8">
+                        <div class="text-center reveal reveal-delay-0">
+                <span class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 text-white grid place-items-center text-xl font-extrabold shadow-lg shadow-sky-200">1</span>
+                <h3 class="mt-5 font-extrabold text-slate-900">Bring your data in</h3>
+                <p class="mt-2 text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">Import from Salesforce, HubSpot, spreadsheets, or a pile of CSVs. Fields map themselves, duplicates get flagged.</p>
+            </div>
+                        <div class="text-center reveal reveal-delay-1">
+                <span class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 text-white grid place-items-center text-xl font-extrabold shadow-lg shadow-sky-200">2</span>
+                <h3 class="mt-5 font-extrabold text-slate-900">Shape your pipeline</h3>
+                <p class="mt-2 text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">Rename stages, add your fields, set the automations you actually want. Fifteen minutes, not fifteen meetings.</p>
+            </div>
+                        <div class="text-center reveal reveal-delay-2">
+                <span class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 text-white grid place-items-center text-xl font-extrabold shadow-lg shadow-sky-200">3</span>
+                <h3 class="mt-5 font-extrabold text-slate-900">Let the agents help</h3>
+                <p class="mt-2 text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">Turn on lead scoring and drafted follow ups. Every suggestion waits for your approval until you say otherwise.</p>
+            </div>
+                    </div>
+    </div>
+</section>
+
+<!-- STATS BAND -->
+<section class="bg-gradient-to-r from-sky-500 to-sky-600 py-16">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center text-white">
+                <div class="reveal reveal-delay-0"><p class="text-4xl font-extrabold"><span data-count="32">0</span>%</p><p class="mt-2 text-sm font-semibold text-sky-100">more deals closed on average</p></div>
+                <div class="reveal reveal-delay-1"><p class="text-4xl font-extrabold"><span data-count="9">0</span></p><p class="mt-2 text-sm font-semibold text-sky-100">out of 10 users log in daily</p></div>
+                <div class="reveal reveal-delay-2"><p class="text-4xl font-extrabold"><span data-count="14">0</span>min</p><p class="mt-2 text-sm font-semibold text-sky-100">median first reply time</p></div>
+                <div class="reveal reveal-delay-3"><p class="text-4xl font-extrabold"><span data-count="4.2">0</span>M</p><p class="mt-2 text-sm font-semibold text-sky-100">agent tasks run monthly</p></div>
+            </div>
+</section>
+
+<!-- PERSONAS -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center reveal"><p class="section-eyebrow">Who it is for</p><h2 class="mt-4 text-3xl font-extrabold text-slate-900">Different teams, same app</h2></div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+                <div class="card reveal reveal-delay-0">
+            <span class="w-11 h-11 rounded-full bg-sky-100 text-sky-600 grid place-items-center"><i data-lucide="trending-up" class="w-5 h-5"></i></span>
+            <h3 class="mt-4 font-extrabold text-slate-900">Sales teams</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">A pipeline that stays clean because the CRM does the cleaning. Reps sell, agents type.</p>
+        </div>
+                <div class="card reveal reveal-delay-1">
+            <span class="w-11 h-11 rounded-full bg-sky-100 text-sky-600 grid place-items-center"><i data-lucide="heart-handshake" class="w-5 h-5"></i></span>
+            <h3 class="mt-4 font-extrabold text-slate-900">Support teams</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">The full customer story on one screen. Tickets linked to deals, orders, and sentiment.</p>
+        </div>
+                <div class="card reveal reveal-delay-2">
+            <span class="w-11 h-11 rounded-full bg-sky-100 text-sky-600 grid place-items-center"><i data-lucide="briefcase" class="w-5 h-5"></i></span>
+            <h3 class="mt-4 font-extrabold text-slate-900">Founders</h3>
+            <p class="mt-2 text-sm text-slate-500 leading-relaxed">Real revenue visibility without pinging the team. Pipeline, churn, and forecasts in one dashboard.</p>
+        </div>
+            </div>
+</section>
+
+<!-- FAQ -->
+<section class="max-w-3xl mx-auto px-6 pb-20">
+    <div class="text-center reveal"><p class="section-eyebrow">FAQ</p><h2 class="mt-4 text-3xl font-extrabold text-slate-900">Asked a lot</h2></div>
+    <div class="mt-10 space-y-3">
+                <details class="faq-item card !p-0 reveal">
+            <summary class="flex items-center justify-between px-6 py-4 font-bold text-slate-800 text-sm">Do the AI agents message customers on their own?<i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i></summary>
+            <p class="px-6 pb-5 text-sm text-slate-500 leading-relaxed">Only if you let them. By default every drafted message waits for a human to hit send. You control autonomy per workflow.</p>
+        </details>
+                <details class="faq-item card !p-0 reveal">
+            <summary class="flex items-center justify-between px-6 py-4 font-bold text-slate-800 text-sm">Can I migrate from Salesforce or HubSpot?<i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i></summary>
+            <p class="px-6 pb-5 text-sm text-slate-500 leading-relaxed">Yes, with a guided importer that preserves deals, contacts, notes, and attachments. Most teams finish in a day.</p>
+        </details>
+                <details class="faq-item card !p-0 reveal">
+            <summary class="flex items-center justify-between px-6 py-4 font-bold text-slate-800 text-sm">Does CRM work without the rest of the suite?<i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i></summary>
+            <p class="px-6 pb-5 text-sm text-slate-500 leading-relaxed">Perfectly. Add Finance or Monitor later and they will read the same customer records instantly.</p>
+        </details>
+            </div>
+</section>
+
+<!-- CTA -->
+<section class="max-w-5xl mx-auto px-6 pb-4">
+    <div class="rounded-[2rem] bg-gradient-to-r from-sky-500 to-sky-600 p-12 text-center text-white reveal relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/10"></div>
+        <div class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-white/10"></div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold relative">Give your reps a CRM they will not avoid</h2>
+        <p class="mt-4 text-sky-100 max-w-xl mx-auto relative">Free for 14 days. No credit card. Your data comes along whenever you are ready.</p>
+        <a href="contact" class="mt-8 inline-flex items-center gap-2 bg-white text-sky-700 font-bold px-7 py-3 rounded-full hover:-translate-y-1 transition shadow-lg relative">Start free trial <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+</section>
+</main>
+<footer class="bg-slate-50 border-t border-slate-200 mt-24">
+    <div class="max-w-7xl mx-auto px-6 py-14 grid gap-10 md:grid-cols-4">
+        <div>
+            <a href="index" class="flex items-center gap-2 font-extrabold text-lg text-slate-900">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-violet-500 grid place-items-center text-white"><i data-lucide="layers" class="w-4 h-4"></i></span>
+                Gofeit
+            </a>
+            <p class="mt-4 text-sm text-slate-500 leading-relaxed">One friendly suite for CRM, marketing, finance, HR, and monitoring. Built for teams that would rather grow than juggle tools.</p>
+            <div class="flex gap-3 mt-5 text-slate-400">
+                <a href="#" class="hover:text-sky-600 transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-sky-600 transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-sky-600 transition"><i data-lucide="github" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4 class="footer-heading">Product</h4>
+            <ul class="space-y-2 text-sm text-slate-500">
+                <li><a href="features" class="hover:text-sky-600">Suite overview</a></li>
+                <li><a href="crm" class="hover:text-sky-600">Gofeit CRM</a></li>
+                <li><a href="marketing" class="hover:text-sky-600">Gofeit Marketing</a></li>
+                <li><a href="finance" class="hover:text-sky-600">Gofeit Finance</a></li>
+                <li><a href="people" class="hover:text-sky-600">Gofeit People</a></li>
+                <li><a href="erp" class="hover:text-sky-600">Gofeit ERP</a></li>
+                <li><a href="monitor" class="hover:text-sky-600">Gofeit Monitor</a></li>
+                <li><a href="demo" class="hover:text-sky-600">Live demo</a></li>
+                <li><a href="compare" class="hover:text-sky-600">Gofeit vs the rest</a></li>
+                <li><a href="pricing" class="hover:text-sky-600">Pricing</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-heading">Company</h4>
+            <ul class="space-y-2 text-sm text-slate-500">
+                <li><a href="about" class="hover:text-sky-600">About us</a></li>
+                <li><a href="customers" class="hover:text-sky-600">Customers</a></li>
+                <li><a href="resources" class="hover:text-sky-600">Resources</a></li>
+                <li><a href="contact" class="hover:text-sky-600">Contact</a></li>
+                <li><a href="careers" class="hover:text-sky-600">Careers</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-heading">Legal</h4>
+            <ul class="space-y-2 text-sm text-slate-500">
+                <li><a href="privacy-policy" class="hover:text-sky-600">Privacy policy</a></li>
+                <li><a href="terms-and-conditions" class="hover:text-sky-600">Terms &amp; conditions</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="overflow-hidden px-6 select-none pointer-events-none" aria-hidden="true">
+        <p class="text-center font-display font-extrabold text-[18vw] leading-[.8] bg-gradient-to-b from-slate-200 to-slate-100 bg-clip-text text-transparent -mb-[3vw]">GOFEIT</p>
+    </div>
+    <div class="border-t border-slate-200 py-6 text-center text-xs text-slate-400">© 2019 Gofeit. All rights reserved.</div>
+</footer>
+<div id="cookieBanner" class="fixed bottom-5 left-5 z-[70] max-w-sm hidden">
+    <div class="bg-white/95 backdrop-blur-xl border border-slate-200 rounded-2xl shadow-2xl shadow-slate-300/50 p-5">
+        <div class="flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 grid place-items-center shrink-0"><i data-lucide="cookie" class="w-4.5 h-4.5"></i></span>
+            <div>
+                <p class="font-extrabold text-sm text-slate-900">A quick word on cookies</p>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">We use essential cookies to run the site and optional analytics cookies to make it better. <a href="privacy-policy" class="font-bold text-sky-600">Details</a></p>
+                <div class="mt-3.5 flex gap-2">
+                    <button id="cookieAccept" class="btn-primary !py-2 !px-4 text-xs">Accept all</button>
+                    <button id="cookieEssential" class="btn-ghost !py-2 !px-4 text-xs">Essentials only</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/main.js?v=20261201b"></script>
+</body>
+</html>
